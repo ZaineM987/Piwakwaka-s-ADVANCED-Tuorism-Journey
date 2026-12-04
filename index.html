@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Pīwakawaka's Advanced Tourism & Eco-Conservation Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Advanced Field-Journal Typography: Fraunces (editorial optical serif) + Plus Jakarta Sans (high-legibility geometric humanist sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Smartphone-First Touch & Scroll Architecture:
+           Never freeze vertical panning on mobile, even when a swipe starts on a button or card */
+        html, body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #ecf7f2; /* Soft Pounamu / Aotearoa fern mist */
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; 
+            touch-action: pan-y; 
+            user-select: none; 
+            -webkit-user-select: none; 
+            overscroll-behavior-y: none;
+            color: #132a23;
+        }
+        
+        h1, h2, h3, .serif-heading {
+            font-family: 'Fraunces', Georgia, serif;
+            letter-spacing: -0.015em;
+        }
+
+        /* Advanced Botanical & Topographical Expedition Grid */
+        .eco-topo-grid {
+            background-color: #ecf7f2;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(14, 165, 233, 0.10) 0%, transparent 50%),
+                linear-gradient(to right, rgba(5, 150, 105, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(5, 150, 105, 0.07) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+            z-index: 0;
+        }
+
+        .animate-float { animation: float 4s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float { 
+            0% { transform: translateY(0px) scale(1) rotate(-1deg); } 
+            50% { transform: translateY(-10px) scale(1.02) rotate(1deg); } 
+            100% { transform: translateY(0px) scale(1) rotate(-1deg); } 
+        }
+        
+        .animate-bounce-fast { animation: bounce-fast 0.6s infinite; }
+        @keyframes bounce-fast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+        
+        .animate-pulse-glow { animation: pulse-glow 2.5s infinite alternate; }
+        @keyframes pulse-glow { 
+            0% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.35); } 
+            100% { box-shadow: 0 0 32px rgba(20, 184, 166, 0.65); } 
+        }
+        
+        .game-btn { 
+            box-shadow: 0 6px 0px rgba(6, 78, 59, 0.18); 
+            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease; 
+            touch-action: pan-y !important;
+        }
+        .game-btn:active:not(:disabled) { 
+            transform: translateY(4px) !important; 
+            box-shadow: 0 2px 0px rgba(6, 78, 59, 0.18) !important; 
+        }
+        .level-locked { filter: grayscale(100%) opacity(0.62); pointer-events: none; }
+        
+        .error-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake { 
+            10%, 90% { transform: translate3d(-2px, 0, 0); } 
+            20%, 80% { transform: translate3d(4px, 0, 0); } 
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0); } 
+            40%, 60% { transform: translate3d(8px, 0, 0); } 
+        }
+        
+        .screen-container { transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease-in-out; }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+        
+        .particle { position: absolute; pointer-events: none; animation: pop 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards; z-index: 100; font-size: 2rem; }
+        @keyframes pop { 
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; } 
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; } 
+        }
+        
+        .star-filled { filter: grayscale(0%) opacity(1) drop-shadow(0 0 6px #f59e0b); transform: scale(1.12); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .star-empty { filter: grayscale(100%) opacity(0.35); transform: scale(0.9); transition: all 0.3s; }
+        
+        /* Unfrozen, Reliable Mobile Scroll System */
+        .scroll-area { 
+            -webkit-overflow-scrolling: touch; 
+            overscroll-behavior-y: contain; 
+            touch-action: pan-y !important; 
+            overflow-y: auto !important;
+            overflow-x: hidden;
+        }
+        .scroll-area * {
+            touch-action: pan-y;
+        }
+
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(16, 185, 129, 0.08); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(5, 150, 105, 0.45); border-radius: 10px; }
+        
+        .tts-active { 
+            box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.55); 
+            border-color: #f59e0b !important; 
+            transform: scale(1.01); 
+            transition: all 0.3s ease-in-out; 
+        }
+        
+        .speech-bubble { position: relative; }
+        .speech-bubble::after { 
+            content: ''; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); 
+            border-width: 18px 18px 0; border-style: solid; border-color: #ffffff transparent transparent transparent; 
+            display: block; width: 0; z-index: 1; 
+        }
+        .speech-bubble::before { 
+            content: ''; position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); 
+            border-width: 24px 24px 0; border-style: solid; border-color: #6ee7b7 transparent transparent transparent; 
+            display: block; width: 0; z-index: 0; 
+        }
+        
+        .nature-element { position: absolute; opacity: 0.45; animation: drift linear infinite; pointer-events: none; z-index: 0; font-size: 2.75rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08)); }
+        @keyframes drift { from { transform: translateX(-20vw) rotate(0deg); } to { transform: translateX(120vw) rotate(360deg); } }
+        
+        .natural-sun { position: absolute; top: -10%; left: -10%; width: 320px; height: 320px; background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, rgba(16, 185, 129, 0.08) 45%, rgba(255,255,255,0) 70%); border-radius: 50%; animation: pulse-sun 5s infinite alternate; pointer-events: none; z-index: 0; }
+        @keyframes pulse-sun { 0% { transform: scale(1); } 100% { transform: scale(1.18); } }
+        
+        #level-visual div { font-size: 3.75rem !important; line-height: 1 !important; }
+        @media (min-width: 640px) { #level-visual div { font-size: 6rem !important; } }
+    </style>
+</head>
+<body>
+
+    <!-- Aotearoa Botanical & Topographical Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden eco-topo-grid">
+        <div class="natural-sun"></div>
+        <div class="nature-element" style="top: 12%; animation-duration: 48s; font-size: 3.5rem;">🌿</div>
+        <div class="nature-element" style="top: 34%; animation-duration: 62s; animation-delay: -20s; font-size: 3rem;">🏔️</div>
+        <div class="nature-element" style="top: 56%; animation-duration: 52s; animation-delay: -12s; font-size: 4rem;">🌊</div>
+        <div class="nature-element" style="top: 78%; animation-duration: 68s; animation-delay: -32s; font-size: 3.2rem;">🥝</div>
+        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-emerald-100/70 via-teal-50/30 to-transparent"></div>
+    </div>
+
+    <!-- Native Aotearoa Animal SVGs -->
+    <template id="svg-piwakawaka"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/><path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/><ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/><path d="M75,45 L85,42 L78,50 Z" fill="#333"/><circle cx="65" cy="40" r="3" fill="#000"/><circle cx="66" cy="39" r="1" fill="#fff"/><path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/><path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/><path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/></svg></template>
+    <template id="svg-kekeno"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/><path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/><circle cx="65" cy="35" r="3" fill="#000"/><circle cx="80" cy="32" r="4" fill="#1a1a1a"/><path d="M82,35 L95,40 M82,38 L93,45" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></svg></template>
+    <template id="svg-kiwi"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/><circle cx="25" cy="45" r="15" fill="#5c4033"/><path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="42" r="2.5" fill="#000"/></svg></template>
+    <template id="svg-huntaway"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><path d="M30,90 L30,50 C30,30 50,30 60,35 C75,40 85,50 85,70 L85,90 Z" fill="#111111"/><path d="M60,65 C75,65 85,75 85,90 L60,90 Z" fill="#c47029"/><circle cx="55" cy="40" r="4" fill="#c47029"/><path d="M75,55 C85,55 85,65 85,70 C75,70 70,65 75,55 Z" fill="#c47029"/><path d="M35,35 C25,45 25,60 35,55 Z" fill="#111111"/><circle cx="85" cy="55" r="3" fill="#000"/><circle cx="65" cy="45" r="2.5" fill="#fff"/><circle cx="66" cy="45" r="1.5" fill="#000"/></svg></template>
+    <template id="svg-kea"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M20,60 L5,85 L25,75 Z" fill="#4d5e3c"/><ellipse cx="45" cy="55" rx="25" ry="30" fill="#5e6b45"/><path d="M35,45 C50,45 65,70 45,80 Z" fill="#5e6b45"/><path d="M40,55 C55,55 60,70 45,75 Z" fill="#d95e16"/><circle cx="60" cy="35" r="18" fill="#5e6b45"/><path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#4a4a4a"/><circle cx="65" cy="32" r="2.5" fill="#000"/><circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/></svg></template>
+    <template id="svg-whio"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><ellipse cx="50" cy="60" rx="35" ry="25" fill="#5A6B7C"/><circle cx="75" cy="40" r="15" fill="#5A6B7C"/><path d="M70,55 Q80,80 40,85 Z" fill="#8B4513"/><path d="M85,35 Q98,40 88,45 Z" fill="#E6DCC8"/><circle cx="78" cy="35" r="2.5" fill="#000"/></svg></template>
+    <template id="svg-tui"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><path d="M30,80 Q50,90 65,70 Q75,40 60,30 Q40,30 30,50 Z" fill="#1A2B3C"/><circle cx="55" cy="60" r="6" fill="#FFF" filter="drop-shadow(0 2px 2px rgba(0,0,0,0.3))"/><circle cx="65" cy="35" r="2" fill="#000"/><path d="M68,32 Q85,35 68,40 Z" fill="#111"/></svg></template>
+    <template id="svg-ruru"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><ellipse cx="50" cy="65" rx="30" ry="25" fill="#5C4033"/><circle cx="50" cy="35" r="22" fill="#4A3020"/><circle cx="40" cy="35" r="8" fill="#F4C430"/><circle cx="60" cy="35" r="8" fill="#F4C430"/><circle cx="40" cy="35" r="3" fill="#000"/><circle cx="60" cy="35" r="3" fill="#000"/><path d="M45,45 L55,45 L50,55 Z" fill="#111"/></svg></template>
+    <template id="svg-takahe"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><ellipse cx="45" cy="60" rx="35" ry="30" fill="#204070"/><ellipse cx="70" cy="40" rx="15" ry="18" fill="#204070"/><path d="M80,30 Q95,45 80,55 Z" fill="#C03030"/><circle cx="75" cy="35" r="2.5" fill="#000"/><path d="M35,80 L35,95 M55,80 L55,95" stroke="#C03030" stroke-width="4"/></svg></template>
+    <template id="svg-kakapo"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl"><ellipse cx="50" cy="55" rx="35" ry="40" fill="#557B3E"/><circle cx="50" cy="35" r="20" fill="#759A4E"/><path d="M45,40 L55,40 L50,50 Z" fill="#B0A080"/><circle cx="42" cy="32" r="2" fill="#000"/><circle cx="58" cy="32" r="2" fill="#000"/><path d="M15,55 Q5,70 15,85" stroke="#446130" stroke-width="3" fill="none"/></svg></template>
+
+    <!-- Mobile-Optimized Top Controls -->
+    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1.5 sm:gap-3 pointer-events-auto items-center">
+        <button id="btn-educator" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-lg" title="Educator Notes">🎓</button>
+        <button id="btn-music" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white rounded-full w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-lg" title="Toggle Music">🎵</button>
+        <button id="btn-speed" class="game-btn bg-teal-600 hover:bg-teal-500 text-white rounded-full px-2.5 sm:px-4 h-10 sm:h-14 flex items-center justify-center gap-1 text-base sm:text-xl font-extrabold border-2 sm:border-4 border-white shadow-lg" title="Voice Speed: Storytime Slow (Tap to change)">
+            <span id="speed-icon">🐢</span>
+            <span id="speed-label" class="text-xs sm:text-sm tracking-tight">Slow</span>
+        </button>
+        <button id="btn-speech" class="game-btn bg-sky-500 hover:bg-sky-400 text-white rounded-full w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-lg" title="Read Aloud">🔊</button>
+    </div>
+
+    <!-- MAIN HUB SCREEN -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-16 sm:pt-20 pb-4 z-20 pointer-events-auto">
+        <div class="bg-white/95 p-4 sm:p-7 rounded-3xl shadow-2xl border-4 border-emerald-400 mb-4 text-center max-w-4xl mx-3 z-10 shrink-0 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400"></div>
+            <div class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-0.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2">
+                <span>🌿</span> Advanced Field Atlas • Aotearoa Eco-Conservation
+            </div>
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-sky-800 mb-2 drop-shadow-sm serif-heading">Pīwakawaka's Advanced Tourism &amp; Conservation Journey</h1>
+            <p class="text-emerald-900 text-sm sm:text-xl font-bold mb-3" id="hub-instruction">Kia ora! Welcome friends to our beautiful backyard and become a brave Kaitiaki guardian of Aotearoa!</p>
+
+            <!-- Journey Mode Selector (Supports both the Core 50-Concept Journey and Full 110-Concept Expedition) -->
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <button id="mode-core50" class="game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-emerald-600 text-white border-emerald-700">
+                    🌟 Core 50 Concepts (10 Levels)
+                </button>
+                <button id="mode-full110" class="game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100">
+                    🗺️ Full 110 Concepts (22 Levels)
+                </button>
+                <button id="btn-unlock-all" class="game-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-200" title="Unlock all levels for QA review">
+                    🔓 QA: Unlock All Levels
+                </button>
+            </div>
+        </div>
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full max-w-5xl px-3 sm:px-4 scroll-area flex-1 min-h-0 pb-36 sm:pb-16"></div>
+    </div>
+
+    <!-- LEVEL PLAY SCREEN -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-20 sm:pt-24 pointer-events-none">
+        
+        <!-- Top-Left Back & Progress Bar (QA Phase 6 Compliant: Stacks cleanly on narrow 320px screens without colliding with Top-Right controls) -->
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 pointer-events-auto max-w-[46%] sm:max-w-[50%]">
+            <button id="btn-back" class="game-btn bg-rose-500 hover:bg-rose-400 text-white rounded-full px-3.5 py-1.5 sm:px-6 sm:py-2.5 font-black text-xs sm:text-xl border-2 sm:border-4 border-white whitespace-nowrap shadow-lg">⬅️ Map</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2.5 sm:px-4 py-1 sm:py-2 flex items-center gap-1 sm:gap-1.5 shadow-lg border-2 border-emerald-300 min-h-[32px] sm:min-h-[46px] flex-wrap"></div>
+        </div>
+
+        <!-- Scrollable Level Play Area: Engineered for effortless smartphone vertical scrolling -->
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3 pt-2 pb-12 sm:p-6 scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-3xl mx-auto">
+                <div id="concept-badge" class="bg-emerald-800 text-amber-200 text-xs sm:text-sm font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full mb-2 shadow border border-emerald-600">
+                    Concept 1
+                </div>
+                <div id="instruction-box" class="speech-bubble bg-white p-4 sm:p-8 rounded-3xl shadow-xl border-4 sm:border-8 border-emerald-300 text-center w-full mb-5 sm:mb-8 transition-all duration-300 z-20 cursor-pointer" title="Tap to hear question">
+                    <p id="level-instruction" class="text-xl sm:text-3xl md:text-4xl font-black text-slate-800 leading-snug serif-heading"></p>
+                </div>
+                <div class="flex items-center justify-center gap-4 sm:gap-8 my-1 sm:my-2">
+                    <div id="level-character" class="z-10 transform scale-90 sm:scale-110 origin-bottom filter drop-shadow-xl"></div>
+                    <div id="level-visual" class="bg-white/95 p-4 sm:p-6 rounded-full shadow-lg border-4 border-emerald-200 font-black text-gray-800 text-center flex items-center justify-center min-w-[92px] min-h-[92px] sm:min-w-[120px] sm:min-h-[120px] transition-transform duration-200 animate-pulse-glow"></div>
+                </div>
+            </div>
+            
+            <!-- Answer Options Container -->
+            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3.5 sm:gap-5 shrink-0 mt-3 sm:mt-4 px-1 sm:px-2"></div>
+            
+            <!-- QA Phase 6 Standard: Explicit 45svh bottom spacer so the 3rd option can always be scrolled into the vertical center of any smartphone viewport -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none flex items-start justify-center pt-6">
+                <span class="text-xs sm:text-sm font-bold text-emerald-800/75 bg-white/80 px-4 py-1.5 rounded-full border border-emerald-200 shadow-sm">
+                    🌿 Swipe up or down anytime to inspect all three Kaitiaki choices
+                </span>
+            </div>
+        </div>
+        
+        <div id="loading-overlay" class="absolute inset-0 bg-emerald-950/80 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-auto">
+            <div class="text-7xl animate-spin mb-6">🌿</div>
+            <h3 class="text-3xl sm:text-4xl font-black text-emerald-100 bg-emerald-800/90 px-8 py-4 rounded-full shadow-2xl border-4 border-emerald-400 serif-heading">Exploring Aotearoa...</h3>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="modal-success" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-amber-400 text-center max-w-md w-full transform transition-transform scale-90" id="success-box">
+            <div class="text-7xl sm:text-8xl mb-4 animate-bounce">🌿</div>
+            <h2 class="text-3xl sm:text-4xl font-black text-emerald-700 mb-3 serif-heading" id="success-title">Ka pai! Brave Kaitiaki!</h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-6" id="success-msg">Eco-Concept Learned! Level Complete!</p>
+            <button id="btn-next" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-black text-2xl sm:text-3xl py-4 px-8 rounded-full border-4 border-white w-full shadow-lg">Next Discovery!</button>
+        </div>
+    </div>
+
+    <!-- FINALE MODAL -->
+    <div id="modal-finale" class="absolute inset-0 bg-slate-900/80 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-emerald-500 text-center max-w-lg w-full transform transition-transform scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 eco-topo-grid opacity-35 pointer-events-none"></div>
+            <div class="text-7xl sm:text-8xl mb-4 animate-bounce relative z-10">🥝🌿👑</div>
+            <h2 class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-teal-600 mb-3 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-6 relative z-10">You completed the Advanced Tourism &amp; Eco-Conservation Journey! You are a Master Kaitiaki and Tour Guide of Aotearoa!</p>
+            <button id="btn-restart" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-black text-2xl sm:text-3xl py-4 px-8 rounded-full border-4 border-white w-full shadow-xl relative z-10">Start New Expedition</button>
+        </div>
+    </div>
+
+    <!-- EDUCATOR MODAL -->
+    <div id="modal-educator" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-amber-500 max-w-3xl w-full transform transition-transform scale-90 max-h-[90vh] scroll-area" id="educator-box">
+            <h2 class="text-3xl sm:text-4xl font-black text-emerald-800 mb-4 text-center serif-heading">Educator Notes: Tourism, Kaitiakitanga &amp; Pedagogy</h2>
+            <div class="text-slate-800 space-y-4 mb-6 text-base sm:text-lg font-medium">
+                <p>This edition of <strong>Pīwakawaka's Advanced Journeys</strong> introduces 4-to-6-year-olds to <strong>Eco-Tourism and Conservation in Aotearoa (New Zealand)</strong>. By framing tourism as <em>"welcoming friends to our beautiful backyard"</em> (Manaakitanga) and conservation as being a brave <em>"Kaitiaki"</em> (guardian), children learn to proudly share and protect their unique home.</p>
+                <p><strong>Flexible Curriculum Modes:</strong> Use the toggle on the Map screen to switch between the <strong>Core 50 Concepts (10 Levels)</strong> structure (The Seed, The Sprout, The Stem, and The Bloom) and the <strong>Full 110 Concepts Expedition (22 Levels)</strong> covering Sky &amp; Air, Freshwater, Rivers, Oceans, Marine Life, and Healthy Soil (Papatūānuku).</p>
+                <ul class="list-disc pl-6 space-y-2 font-bold">
+                    <li><strong>Advanced Typography &amp; Visual Hierarchy:</strong> Uses <em>Fraunces</em> (an optical-size editorial serif) for questions and headings paired with <em>Plus Jakarta Sans</em> for maximum clarity on multi-line experiential answer buttons.</li>
+                    <li><strong>Smartphone Experiential Scrolling:</strong> All containers and buttons implement native `touch-action: pan-y` with an extended bottom scroll cushion so learners on smartphones can effortlessly scroll up and down to compare all three options.</li>
+                    <li><strong>Storytime Pacing &amp; Te Reo Māori Pronunciation Support:</strong> Includes natural breathing pauses between sentences, phonetic assistance for Te Reo Māori terms, and a top-bar speed toggle (<strong>🐢 Slow</strong>, <strong>🐌 Extra Slow</strong>, <strong>🐇 Normal</strong>).</li>
+                </ul>
+            </div>
+            <button id="btn-close-educator" class="game-btn bg-amber-600 hover:bg-amber-500 text-white font-black text-xl sm:text-2xl py-3.5 px-8 rounded-full border-4 border-white w-full text-center shadow-lg">Back to Expedition</button>
+        </div>
+    </div>
+
+    <script>
+        const GameState = { 
+            unlockedLevel: 1, 
+            currentLevelObj: null, 
+            currentScreen: 'hub', 
+            currentQuestionIndex: 0,
+            isTransitioning: false,
+            journeyMode: 'core50' // 'core50' (10 levels, 50 concepts) or 'full110' (22 levels, 110 concepts)
+        };
+
+        // Child-centric Speech Pacing controller (defaults to Storytime Slow for 4-to-6-year-olds)
+        const SpeechPacing = {
+            modes: [
+                { rate: 0.76, pauseMs: 420, label: 'Slow', icon: '🐢', title: 'Voice Speed: Storytime Slow (Best for 4-6 yrs)' },
+                { rate: 0.68, pauseMs: 520, label: 'Extra Slow', icon: '🐌', title: 'Voice Speed: Extra Gentle' },
+                { rate: 0.86, pauseMs: 300, label: 'Normal', icon: '🐇', title: 'Voice Speed: Relaxed Normal' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
+
+        const SoundManager = {
+            isMusicPlaying: false, initialized: false, bgMusic: null, bgParts: [], uiSynth: null, fxSynth: null, errorSynth: null,
+            init() {
+                if(this.initialized) return;
+                
+                this.uiSynth = new Tone.Synth({ oscillator: { type: "sine" }, envelope: { attack: 0.01, decay: 0.1, sustain: 0, release: 0.1 }}).toDestination();
+                this.uiSynth.volume.value = -12;
+                
+                this.fxSynth = new Tone.PolySynth(Tone.Synth, { oscillator: { type: "triangle" }, envelope: { attack: 0.05, decay: 0.3, sustain: 0.2, release: 1 }}).toDestination();
+                this.fxSynth.volume.value = -10;
+                
+                this.errorSynth = new Tone.MembraneSynth({ pitchDecay: 0.05, octaves: 2, oscillator: { type: "sine" }, envelope: { attack: 0.01, decay: 0.3, sustain: 0, release: 0.2 }}).toDestination();
+                this.errorSynth.volume.value = -8;
+                
+                this.bgMusic = new Tone.Synth({ oscillator: { type: "triangle" }, envelope: { attack: 0.2, decay: 0.3, sustain: 0.2, release: 1 }}).toDestination();
+                this.bgMusic.volume.value = -25;
+                
+                const melodies = [
+                    [{"time": "0:0:0", "note": "C4", "dur": "4n"}, {"time": "0:1:0", "note": "G4", "dur": "4n"}, {"time": "0:2:0", "note": "E4", "dur": "2n"}],
+                    [{"time": "0:0:0", "note": "D4", "dur": "4n"}, {"time": "0:1:0", "note": "A4", "dur": "4n"}, {"time": "0:2:0", "note": "F4", "dur": "2n"}],
+                ];
+
+                this.bgParts = melodies.map(mel => {
+                    const part = new Tone.Part((time, value) => {
+                        this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                    }, mel);
+                    part.loop = true; part.loopEnd = "1m"; return part;
+                });
+
+                Tone.Transport.loop = true; Tone.Transport.loopEnd = "8m";
+                this.bgParts[0].start("0m").stop("4m");
+                this.bgParts[1].start("4m").stop("8m");
+                Tone.Transport.bpm.value = 92; 
+                this.initialized = true;
+            },
+            playClick() { if(this.isMusicPlaying && Tone.context && Tone.context.state === 'running') this.uiSynth.triggerAttackRelease("A5", "32n"); },
+            playSuccess() { 
+                if(this.isMusicPlaying && Tone.context && Tone.context.state === 'running') {
+                    const now = Tone.now();
+                    this.fxSynth.triggerAttackRelease(["C4", "E4", "G4", "C5"], "8n", now);
+                } 
+            },
+            playError() { if(this.isMusicPlaying && Tone.context && Tone.context.state === 'running') this.errorSynth.triggerAttackRelease("C2", "8n"); },
+            async toggleMusic() {
+                if(!this.initialized) { await Tone.start(); this.init(); }
+                const btn = document.getElementById('btn-music');
+                if (this.isMusicPlaying) { Tone.Transport.pause(); btn.classList.replace('bg-emerald-700', 'bg-emerald-600'); this.isMusicPlaying = false; } 
+                else { Tone.Transport.start(); btn.classList.replace('bg-emerald-600', 'bg-emerald-700'); this.isMusicPlaying = true; }
+            }
+        };
+
+        let currentVoice = null;
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+            
+            const preferredNames = ['Google UK', 'Google US', 'Samantha', 'Hazel', 'Catherine', 'Gordon', 'Daniel', 'Karen', 'Moira'];
+            currentVoice = voices.find(v => v.lang.toLowerCase().startsWith('en') && preferredNames.some(name => v.name.includes(name)));
+            
+            if (!currentVoice) {
+                currentVoice = voices.find(v => {
+                    const normalizedLang = v.lang.replace('_', '-').toLowerCase();
+                    return ['en-nz', 'en-au', 'en-gb', 'en-us'].includes(normalizedLang);
+                });
+            }
+            if (!currentVoice) currentVoice = voices.find(v => v.lang.toLowerCase().startsWith('en'));
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+            loadVoices();
+        }
+
+        // Complete 22-Level (110 Concepts) Dataset from NZ Tourism and Conservation 110 Concepts Document
+        // Levels marked with inCore50: true form the 10-Level (50 Concepts) Core Journey (Seed 1-10, Sprout 11-30, Stem 31-45, Bloom 106-110).
+        const allLevelsData = [
+            {
+                id: 1, inCore50: true, title: "Seed: Welcome to Aotearoa", icon: "🌱", subject: "Visitors & Guardians (1–5)", characterId: "svg-piwakawaka",
+                questions: [
+                    { conceptNum: 1, title: "The Guest (The Explorer)", instruction: "What is a Tourist?", visualHTML: `<div class="text-7xl">🧳</div>`, options: ["A friendly explorer who travels from far away just to see our beautiful home", "A grumpy bear hiding in a dark cave all winter", "A noisy robot that only eats metal bolts"], correctAnswer: "A friendly explorer who travels from far away just to see our beautiful home", successMsg: "Ka pai! A tourist is a friendly explorer visiting our home." },
+                    { conceptNum: 2, title: "The Host (Manaakitanga)", instruction: "How do we treat our guests?", visualHTML: `<div class="text-7xl">🤗</div>`, options: ["With Manaakitanga, which means giving them a giant, warm welcome and sharing our smiles", "By hiding behind the curtains and locking the door", "By shouting loudly and taking their snacks"], correctAnswer: "With Manaakitanga, which means giving them a giant, warm welcome and sharing our smiles", successMsg: "Tino pai! Manaakitanga means sharing a warm, kind welcome." },
+                    { conceptNum: 3, title: "Our Big Backyard (Aotearoa)", instruction: "Where do we live?", visualHTML: `<div class="text-7xl">🏔️</div>`, options: ["In Aotearoa, New Zealand! A magical place full of green mountains and blue seas", "Inside a tiny cardboard shoebox on the moon", "Underneath a giant hot desert with no water"], correctAnswer: "In Aotearoa, New Zealand! A magical place full of green mountains and blue seas", successMsg: "Awesome! Aotearoa is our magical home of green mountains and blue seas." },
+                    { conceptNum: 4, title: "Nature's Playground", instruction: "Why do visitors come here?", visualHTML: `<div class="text-7xl">🏖️</div>`, options: ["To play in our giant outdoor playground of beaches, forests, and snow!", "To stare at a blank grey wall all day long", "To sit in traffic jams and honk car horns"], correctAnswer: "To play in our giant outdoor playground of beaches, forests, and snow!", successMsg: "Great job! Visitors love our beaches, forests, and snowy mountains." },
+                    { conceptNum: 5, title: "Kaitiaki (The Guardian)", instruction: "What is your most important job?", visualHTML: `<div class="text-7xl">🛡️</div>`, options: ["To be a Kaitiaki, a brave guardian who protects the land and the animals", "To pick all the flowers and throw rubbish on the grass", "To scare the birds away from their nests"], correctAnswer: "To be a Kaitiaki, a brave guardian who protects the land and the animals", successMsg: "Ka pai! You are a brave Kaitiaki protecting the land and animals." }
+                ]
+            },
+            {
+                id: 2, inCore50: true, title: "Seed: Flora, Fauna & Guides", icon: "🌿", subject: "Plants, Birds & Guides (6–10)", characterId: "svg-kiwi",
+                questions: [
+                    { conceptNum: 6, title: "Flora (The Green Magic)", instruction: "What is 'Flora'?", visualHTML: `<div class="text-7xl">🌳</div>`, options: ["It is the science word for all our beautiful, growing plants and trees", "It is a type of noisy racing car", "It is a pile of plastic toys on the floor"], correctAnswer: "It is the science word for all our beautiful, growing plants and trees", successMsg: "Yes! Flora is the science word for all our growing plants and trees." },
+                    { conceptNum: 7, title: "Fauna (The Animal Friends)", instruction: "What is 'Fauna'?", visualHTML: `<div class="text-7xl">🐦</div>`, options: ["It is the science word for all the special birds, bugs, and animals that live here", "It is a cold bowl of porridge", "It is a thunderstorm in the winter sky"], correctAnswer: "It is the science word for all the special birds, bugs, and animals that live here", successMsg: "Ka pai! Fauna means all our special birds, bugs, and animal friends." },
+                    { conceptNum: 8, title: "The Pīwakawaka", instruction: "Who is the friendliest bird in the bush?", visualHTML: `<div class="text-7xl">🪭</div>`, options: ["The Pīwakawaka! A bouncy little fantail who loves to follow you on a walk", "A giant roaring lion from the savanna", "A sleepy goldfish in a glass bowl"], correctAnswer: "The Pīwakawaka! A bouncy little fantail who loves to follow you on a walk", successMsg: "Awesome! The bouncy Pīwakawaka loves following walkers in the bush." },
+                    { conceptNum: 9, title: "The Kiwi", instruction: "Who is our most famous, shy bird?", visualHTML: `<div class="text-7xl">🥝</div>`, options: ["The Kiwi! A special bird with a long beak who stays awake at night to hunt for bugs", "A loud peacock that flies over tall buildings", "A bright pink flamingo standing in a puddle"], correctAnswer: "The Kiwi! A special bird with a long beak who stays awake at night to hunt for bugs", successMsg: "Tino pai! The shy Kiwi uses its long beak to hunt for bugs at night." },
+                    { conceptNum: 10, title: "The Tour Guide", instruction: "Who shows the visitors where to go?", visualHTML: `<div class="text-7xl">🧭</div>`, options: ["The Tour Guide, a super-smart storyteller who knows all the forest's secrets", "A lost puppy who doesn't know the way home", "A statue standing still in the town square"], correctAnswer: "The Tour Guide, a super-smart storyteller who knows all the forest's secrets", successMsg: "Perfect! The Tour Guide shares stories and knows all the forest's secrets." }
+                ]
+            },
+            {
+                id: 3, inCore50: true, title: "Sprout: Forest Treasures 1", icon: "🦜", subject: "Endemic Wildlife (11–15)", characterId: "svg-kea",
+                questions: [
+                    { conceptNum: 11, title: "Endemic (Only Here!)", instruction: "What does 'Endemic' mean?", visualHTML: `<div class="text-7xl">🌏</div>`, options: ["It means a bird or plant that lives in New Zealand and nowhere else in the whole wide world!", "It means something you can buy in every supermarket on Earth", "It means a rock that sinks to the bottom of a bucket"], correctAnswer: "It means a bird or plant that lives in New Zealand and nowhere else in the whole wide world!", successMsg: "Ka pai! Endemic treasures live in Aotearoa and nowhere else in the world." },
+                    { conceptNum: 12, title: "The Canopy (The Tree Roof)", instruction: "Where do the birds sing?", visualHTML: `<div class="text-7xl">🌲</div>`, options: ["High up in the Canopy, the leafy green roof of the forest", "Deep underground inside a dark rabbit hole", "Inside the kitchen cupboard next to the plates"], correctAnswer: "High up in the Canopy, the leafy green roof of the forest", successMsg: "Yes! The Canopy is the leafy green roof high up in the forest." },
+                    { conceptNum: 13, title: "The Forest Floor", instruction: "Who lives in the dirt and leaves?", visualHTML: `<div class="text-7xl">🍂</div>`, options: ["Millions of tiny, helpful bugs that keep the soil happy", "Giant blue whales swimming in circles", "Flying helicopters with bright spotlights"], correctAnswer: "Millions of tiny, helpful bugs that keep the soil happy", successMsg: "Awesome! Tiny helpful bugs on the forest floor keep the soil happy." },
+                    { conceptNum: 14, title: "The Wētā (The Spiky Friend)", instruction: "What is a Wētā?", visualHTML: `<div class="text-7xl">🦗</div>`, options: ["A giant, spiky bug that looks like a mini-dinosaur, but is actually a gentle forest friend", "A ferocious dragon that breathes hot fire", "A tiny fluffy kitten that meows for milk"], correctAnswer: "A giant, spiky bug that looks like a mini-dinosaur, but is actually a gentle forest friend", successMsg: "Great! The Wētā looks like a mini-dinosaur bug, and is a gentle forest friend." },
+                    { conceptNum: 15, title: "The Kea (The Cheeky Parrot)", instruction: "Who is the smartest bird in the snowy mountains?", visualHTML: `<div class="text-7xl">🦜</div>`, options: ["The Kea! A green parrot who loves to solve puzzles and play tricks", "A quiet penguin who only swims in warm ponds", "A sleepy owl who never leaves its tree"], correctAnswer: "The Kea! A green parrot who loves to solve puzzles and play tricks", successMsg: "Perfect! The cheeky Kea loves solving puzzles high in the snowy mountains." }
+                ]
+            },
+            {
+                id: 4, inCore50: true, title: "Sprout: Forest Treasures 2", icon: "🦎", subject: "Ancient Icons & Pests (16–20)", characterId: "svg-tui",
+                questions: [
+                    { conceptNum: 16, title: "The Tūī", instruction: "How do you know a Tūī is near?", visualHTML: `<div class="text-7xl">🎶</div>`, options: ["You hear its beautiful, bouncy song and see the little white fluffy ball on its neck!", "You hear a loud honking truck horn on the road", "You see bright orange stripes like a tiger"], correctAnswer: "You hear its beautiful, bouncy song and see the little white fluffy ball on its neck!", successMsg: "Ka pai! The Tūī has a bouncy song and a white fluffy poi on its neck." },
+                    { conceptNum: 17, title: "The Tuatara", instruction: "Is there a real dinosaur in New Zealand?", visualHTML: `<div class="text-7xl">🦎</div>`, options: ["Yes! The Tuatara is a special lizard that has been here since the dinosaurs roared", "No, there are only plastic toy dinosaurs in shops", "Yes, a giant T-Rex stomps down the street every morning"], correctAnswer: "Yes! The Tuatara is a special lizard that has been here since the dinosaurs roared", successMsg: "Yes! The Tuatara has lived in Aotearoa since the dinosaurs roared." },
+                    { conceptNum: 18, title: "The Silver Fern", instruction: "What leaf glows in the dark?", visualHTML: `<div class="text-7xl">🌿</div>`, options: ["The Silver Fern! If you turn it over, its shiny silver back acts like a moonlit path", "A dry brown autumn leaf from an apple tree", "A piece of green lettuce from a salad bowl"], correctAnswer: "The Silver Fern! If you turn it over, its shiny silver back acts like a moonlit path", successMsg: "Awesome! The Silver Fern's shiny underside reflects moonlight on the path." },
+                    { conceptNum: 19, title: "The Kauri (The Forest King)", instruction: "What is a Kauri tree?", visualHTML: `<div class="text-7xl">🌳</div>`, options: ["A giant, ancient tree with a trunk so wide it takes a whole class of kids holding hands to hug it!", "A tiny blade of grass growing on the footpath", "A small pot plant sitting on a windowsill"], correctAnswer: "A giant, ancient tree with a trunk so wide it takes a whole class of kids holding hands to hug it!", successMsg: "Tino pai! The ancient Kauri is the giant king of the forest." },
+                    { conceptNum: 20, title: "Predators (The Sneaky Pests)", instruction: "Are there bad guys in the forest?", visualHTML: `<div class="text-7xl">🐀</div>`, options: ["Yes, pests like rats and stoats who try to eat the birds' eggs", "No, every single creature in the bush protects bird eggs", "Yes, friendly butterflies who sing lullabies to the trees"], correctAnswer: "Yes, pests like rats and stoats who try to eat the birds' eggs", successMsg: "Spot on! Sneaky pests like rats and stoats endanger our native birds' eggs." }
+                ]
+            },
+            {
+                id: 5, inCore50: true, title: "Sprout: Rules of the Bush 1", icon: "🥾", subject: "Safe Walking Tracks (21–25)", characterId: "svg-ruru",
+                questions: [
+                    { conceptNum: 21, title: "The Magic Shields (Traps and Fences)", instruction: "How do we stop the pests?", visualHTML: `<div class="text-7xl">🏰</div>`, options: ["We build clever traps and tall fences to create a safe castle for the birds", "We give the rats tiny maps and ask them politely to leave", "We cut down all the trees so nobody can hide"], correctAnswer: "We build clever traps and tall fences to create a safe castle for the birds", successMsg: "Ka pai! Clever traps and predator-proof fences keep our birds safe." },
+                    { conceptNum: 22, title: "The Track (The Yellow Arrow)", instruction: "How do we walk in the bush without getting lost?", visualHTML: `<div class="text-7xl">🟨</div>`, options: ["We follow the friendly yellow arrows on the safe walking track", "We close our eyes and spin around ten times", "We climb over sharp rocks in the dark"], correctAnswer: "We follow the friendly yellow arrows on the safe walking track", successMsg: "Yes! Following the yellow track markers keeps us safe and on the path." },
+                    { conceptNum: 23, title: "Staying on the Path", instruction: "Why don't we step into the messy bushes?", visualHTML: `<div class="text-7xl">🌱</div>`, options: ["To keep our feet safe, and to make sure we don't accidentally step on a baby plant!", "Because the bushes are made of sticky marshmallow", "Because there are traffic lights hidden in the ferns"], correctAnswer: "To keep our feet safe, and to make sure we don't accidentally step on a baby plant!", successMsg: "Awesome! Staying on the path protects both our feet and tiny baby plants." },
+                    { conceptNum: 24, title: "Quiet Voices", instruction: "Why do we whisper in the forest?", visualHTML: `<div class="text-7xl">🤫</div>`, options: ["So we don't scare the birds, and so we can hear the trees talking in the wind", "Because we forgot how to talk out loud", "So the rocks don't wake up and roll away"], correctAnswer: "So we don't scare the birds, and so we can hear the trees talking in the wind", successMsg: "Great! Quiet voices let us hear the birds and the wind in the trees." },
+                    { conceptNum: 25, title: "Footprints Only", instruction: "What do we leave behind in the forest?", visualHTML: `<div class="text-7xl">👣</div>`, options: ["Only our footprints! We take all our rubbish home in our pockets", "Our empty juice boxes and banana peels", "Old broken toys and sweet wrappers"], correctAnswer: "Only our footprints! We take all our rubbish home in our pockets", successMsg: "Perfect! True Kaitiaki leave only footprints and pack all rubbish home." }
+                ]
+            },
+            {
+                id: 6, inCore50: true, title: "Sprout: Rules of the Bush 2", icon: "📸", subject: "Eco-Tourism & Rangers (26–30)", characterId: "svg-takahe",
+                questions: [
+                    { conceptNum: 26, title: "Memories Only", instruction: "What do we take from the forest?", visualHTML: `<div class="text-7xl">📸</div>`, options: ["Only beautiful photographs and happy memories, never breaking the branches", "Armfuls of broken branches and bird nests", "Buckets of forest dirt and rare flowers"], correctAnswer: "Only beautiful photographs and happy memories, never breaking the branches", successMsg: "Ka pai! We take only photos and happy memories from the bush." },
+                    { conceptNum: 27, title: "Eco-Tourism", instruction: "What is Eco-Tourism?", visualHTML: `<div class="text-7xl">♻️</div>`, options: ["When visitors come to explore nature and promise to help keep it super clean", "When people drive monster trucks through a flower garden", "When tourists stay inside a hotel and never look outside"], correctAnswer: "When visitors come to explore nature and promise to help keep it super clean", successMsg: "Yes! Eco-Tourism means exploring nature while keeping it super clean." },
+                    { conceptNum: 28, title: "The Park Ranger", instruction: "Who is the boss of the national park?", visualHTML: `<div class="text-7xl">🤠</div>`, options: ["The Park Ranger, a hero in a green uniform who cares for the trees and animals", "A pirate captain sailing a wooden ship", "A circus clown juggling bowling pins"], correctAnswer: "The Park Ranger, a hero in a green uniform who cares for the trees and animals", successMsg: "Awesome! Park Rangers work every day to protect our national parks." },
+                    { conceptNum: 29, title: "The Souvenir", instruction: "How do visitors remember their trip?", visualHTML: `<div class="text-7xl">📿</div>`, options: ["They buy a tiny carved necklace or a picture from a local artist", "They dig up a Kauri tree and put it in their suitcase", "They take a wild penguin home in their backpack"], correctAnswer: "They buy a tiny carved necklace or a picture from a local artist", successMsg: "Great! A local carving or artwork is a wonderful souvenir." },
+                    { conceptNum: 30, title: "The Weather Check", instruction: "What do we do before a big hike?", visualHTML: `<div class="text-7xl">🧥</div>`, options: ["We check the sky and pack our raincoats, because New Zealand weather loves to change its mind!", "We wear only slippers and pyjamas into the mountains", "We never check the sky and hope for the best"], correctAnswer: "We check the sky and pack our raincoats, because New Zealand weather loves to change its mind!", successMsg: "Perfect! Always check the weather and pack a raincoat before hiking." }
+                ]
+            },
+            {
+                id: 7, inCore50: true, title: "Stem: Guardianship 1", icon: "🧼", subject: "Biosecurity & Culture (31–35)", characterId: "svg-huntaway",
+                questions: [
+                    { conceptNum: 31, title: "The Ecosystem (The Forest Puzzle)", instruction: "What happens if one bird goes missing?", visualHTML: `<div class="text-7xl">🧩</div>`, options: ["The whole forest puzzle gets wobbly, because every plant and bug relies on each other", "Nothing changes at all because trees don't need birds", "The forest immediately turns into a sandy beach"], correctAnswer: "The whole forest puzzle gets wobbly, because every plant and bug relies on each other", successMsg: "Ka pai! In an ecosystem puzzle, every living thing relies on each other." },
+                    { conceptNum: 32, title: "Biosecurity (The Shoe Wash)", instruction: "Why do we scrub our boots before walking near a Kauri tree?", visualHTML: `<div class="text-7xl">🥾</div>`, options: ["To wash away invisible bad germs so the giant trees don't get sick", "Because Kauri trees only like shiny, fashionable shoes", "To make our boots squeak loudly while we walk"], correctAnswer: "To wash away invisible bad germs so the giant trees don't get sick", successMsg: "Yes! Scrubbing our boots at cleaning stations protects Kauri trees from germs." },
+                    { conceptNum: 33, title: "Pest-Free Islands (The Bird Sanctuaries)", instruction: "What is a Sanctuary?", visualHTML: `<div class="text-7xl">🏝️</div>`, options: ["A magic island surrounded by water where no pests can go, so the birds can sing and play freely", "A noisy shopping mall with lots of escalators", "A cage where birds are not allowed to sing"], correctAnswer: "A magic island surrounded by water where no pests can go, so the birds can sing and play freely", successMsg: "Awesome! Pest-free island sanctuaries let rare birds live safely." },
+                    { conceptNum: 34, title: "Cultural Tourism", instruction: "Do visitors only come for the trees?", visualHTML: `<div class="text-7xl">🎭</div>`, options: ["No! They come to hear the beautiful Māori stories, songs, and history of the Tangata Whenua", "Yes, visitors are not allowed to talk to anyone here", "No, they only come to count lampposts on the street"], correctAnswer: "No! They come to hear the beautiful Māori stories, songs, and history of the Tangata Whenua", successMsg: "Tino pai! Visitors love learning the stories and culture of Tangata Whenua." },
+                    { conceptNum: 35, title: "The Marae (The Meeting Place)", instruction: "What is a Marae?", visualHTML: `<div class="text-7xl">🏛️</div>`, options: ["A beautifully carved meeting house where visitors are welcomed like family", "A fast-food drive-through on the motorway", "A shed where tractors and lawnmowers are kept"], correctAnswer: "A beautifully carved meeting house where visitors are welcomed like family", successMsg: "Perfect! The Marae is a sacred meeting place where guests are welcomed." }
+                ]
+            },
+            {
+                id: 8, inCore50: true, title: "Stem: Guardianship 2", icon: "🌋", subject: "Earth Wonders & Promises (36–40)", characterId: "svg-whio",
+                questions: [
+                    { conceptNum: 36, title: "Geothermal (The Earth's Bath)", instruction: "Why is the water in Rotorua hot and bubbly?", visualHTML: `<div class="text-7xl">♨️</div>`, options: ["Because the heat from deep inside the Earth warms it up like a giant bath!", "Because thousands of kettles are plugged in under the grass", "Because dragons are blowing bubbles in the mud"], correctAnswer: "Because the heat from deep inside the Earth warms it up like a giant bath!", successMsg: "Ka pai! Geothermal heat from deep inside the Earth warms Rotorua's pools." },
+                    { conceptNum: 37, title: "Glaciers (The Ice Rivers)", instruction: "Can a river be made of solid ice?", visualHTML: `<div class="text-7xl">🧊</div>`, options: ["Yes! High in the mountains, a glacier is a giant blue river of ice moving super slowly", "No, ice only lives inside kitchen freezers", "Yes, and it flows faster than a racing speedboat"], correctAnswer: "Yes! High in the mountains, a glacier is a giant blue river of ice moving super slowly", successMsg: "Yes! A glacier is a giant, slow-moving river of blue mountain ice." },
+                    { conceptNum: 38, title: "Ecotones (The Meeting Edge)", instruction: "What happens where the forest meets the beach?", visualHTML: `<div class="text-7xl">🏖️</div>`, options: ["It creates a special edge called an Ecotone, where forest birds and sea birds get to hang out together", "A giant brick wall stops the birds from seeing each other", "The trees jump into the ocean and swim away"], correctAnswer: "It creates a special edge called an Ecotone, where forest birds and sea birds get to hang out together", successMsg: "Awesome! An Ecotone is the special meeting edge between two habitats." },
+                    { conceptNum: 39, title: "Conservation (The Big Promise)", instruction: "What does Conservation mean?", visualHTML: `<div class="text-7xl">🤝</div>`, options: ["It is our giant promise to the Earth that we will protect it forever", "It means using up all the trees as fast as we can", "It means painting all the green grass purple"], correctAnswer: "It is our giant promise to the Earth that we will protect it forever", successMsg: "Great! Conservation is our lifelong promise to protect the Earth." },
+                    { conceptNum: 40, title: "Regeneration (Fixing the Forest)", instruction: "What happens if a forest is broken?", visualHTML: `<div class="text-7xl">🌱</div>`, options: ["We practice Regeneration, which means planting hundreds of baby trees to fix it", "We cover the whole hill in grey concrete", "We leave it broken and never visit again"], correctAnswer: "We practice Regeneration, which means planting hundreds of baby trees to fix it", successMsg: "Perfect! Regeneration helps heal the forest by planting native baby trees." }
+                ]
+            },
+            {
+                id: 9, inCore50: true, title: "Stem: Guardianship 3", icon: "🚲", subject: "Kind Travel & Tapu (41–45)", characterId: "svg-kekeno",
+                questions: [
+                    { conceptNum: 41, title: "Carbon Footprint", instruction: "How can tourists travel kindly?", visualHTML: `<div class="text-7xl">🚲</div>`, options: ["By walking, biking, or taking a bus so they don't leave muddy pollution footprints behind", "By flying a smoky jet plane to the corner dairy", "By leaving car engines running all night long"], correctAnswer: "By walking, biking, or taking a bus so they don't leave muddy pollution footprints behind", successMsg: "Ka pai! Walking, biking, and sharing buses keep our air clean." },
+                    { conceptNum: 42, title: "Supporting Local", instruction: "Why do we buy ice cream from the little shop in town?", visualHTML: `<div class="text-7xl">🍦</div>`, options: ["To say thank you to the local people for sharing their beautiful home", "Because little shops give away free aeroplanes", "Because we want to make the shopkeeper tired"], correctAnswer: "To say thank you to the local people for sharing their beautiful home", successMsg: "Yes! Supporting local shops helps the community thrive." },
+                    { conceptNum: 43, title: "The Global Story", instruction: "What happens when the visitor goes back to their country?", visualHTML: `<div class="text-7xl">🌍</div>`, options: ["They tell everyone how amazing New Zealand is, and how important it is to protect nature everywhere!", "They forget everything they saw as soon as they get home", "They tell everyone that trees are boring"], correctAnswer: "They tell everyone how amazing New Zealand is, and how important it is to protect nature everywhere!", successMsg: "Awesome! Visitors carry the message of Kaitiakitanga around the world." },
+                    { conceptNum: 44, title: "The Helpful Guest", instruction: "Can tourists help fix the Earth?", visualHTML: `<div class="text-7xl">🏡</div>`, options: ["Yes! Many tourists come to plant trees and build birdhouses while they visit", "No, visitors are only allowed to sit on chairs", "No, planting trees is only for giant bulldozers"], correctAnswer: "Yes! Many tourists come to plant trees and build birdhouses while they visit", successMsg: "Great! Helpful guests love planting trees and helping conservation projects." },
+                    { conceptNum: 45, title: "Respecting the Tapu", instruction: "What does it mean if a place is 'Tapu'?", visualHTML: `<div class="text-7xl">🙏</div>`, options: ["It means it is a highly sacred, special place, and we must be extra quiet and respectful, and sometimes we don't go inside", "It means it is a bouncy castle where we jump and shout", "It means a place where everyone drops their rubbish"], correctAnswer: "It means it is a highly sacred, special place, and we must be extra quiet and respectful, and sometimes we don't go inside", successMsg: "Tino pai! We always show deep respect and quiet care for Tapu places." }
+                ]
+            },
+            {
+                id: 10, inCore50: false, title: "Sky & Air: Clean Skies 1", icon: "☁️", subject: "Atmosphere & Trees (46–50)", characterId: "svg-piwakawaka",
+                questions: [
+                    { conceptNum: 46, title: "The Sky Blanket (Atmosphere)", instruction: "What is the sky made of?", visualHTML: `<div class="text-7xl">🌤️</div>`, options: ["A giant, cozy, invisible blanket of air that gives everything life", "Blueberry jelly stretched across the clouds", "Hard glass panels bolted together"], correctAnswer: "A giant, cozy, invisible blanket of air that gives everything life", successMsg: "Ka pai! The atmosphere is a cozy blanket of air around the Earth." },
+                    { conceptNum: 47, title: "Clean Breath", instruction: "Why is clean air important?", visualHTML: `<div class="text-7xl">🌬️</div>`, options: ["Because every bird, bug, and human needs to take big, happy, fresh breaths!", "Only so kites can fly faster in the park", "Because clouds like to smell like perfume"], correctAnswer: "Because every bird, bug, and human needs to take big, happy, fresh breaths!", successMsg: "Yes! Every living creature needs fresh, clean air to breathe." },
+                    { conceptNum: 48, title: "Smoky Clouds (Pollution)", instruction: "What happens if cars and factories make too much smoke?", visualHTML: `<div class="text-7xl">🏭</div>`, options: ["The invisible blanket gets dirty, and it makes the Earth cough", "The smoke turns into delicious candyfloss", "It makes the stars shine ten times brighter"], correctAnswer: "The invisible blanket gets dirty, and it makes the Earth cough", successMsg: "Spot on! Smoke pollution makes the Earth's air blanket dirty." },
+                    { conceptNum: 49, title: "Green Travel (Walking and Biking)", instruction: "How do we keep the air clean?", visualHTML: `<div class="text-7xl">🛴</div>`, options: ["By using our legs to walk or ride a bike instead of always taking a zooming car", "By driving three cars at the same time", "By burning old tyres in the backyard"], correctAnswer: "By using our legs to walk or ride a bike instead of always taking a zooming car", successMsg: "Awesome! Walking and biking keep the sky fresh and clean." },
+                    { conceptNum: 50, title: "Tree Breathers", instruction: "Who are the best air cleaners?", visualHTML: `<div class="text-7xl">🌲</div>`, options: ["The trees! They breathe in the dirty smoke and breathe out perfect, clean oxygen", "Plastic garden gnomes sitting on the lawn", "Tall concrete office buildings"], correctAnswer: "The trees! They breathe in the dirty smoke and breathe out perfect, clean oxygen", successMsg: "Perfect! Trees are nature's superheroes that clean our air." }
+                ]
+            },
+            {
+                id: 11, inCore50: false, title: "Sky & Air: Starry Nights 2", icon: "✨", subject: "Dark Skies & Matariki (51–55)", characterId: "svg-ruru",
+                questions: [
+                    { conceptNum: 51, title: "Safe Flight (Bird Highways)", instruction: "Why do we keep the air safe?", visualHTML: `<div class="text-7xl">🕊️</div>`, options: ["Because the sky is a giant, invisible highway for our zooming bird friends", "So submarines can drive through the clouds", "Because worms love flying high in the sky"], correctAnswer: "Because the sky is a giant, invisible highway for our zooming bird friends", successMsg: "Ka pai! Clean, safe skies protect our flying bird friends." },
+                    { conceptNum: 52, title: "The Ozone Shield", instruction: "What protects us from the super-hot sun?", visualHTML: `<div class="text-7xl">☀️</div>`, options: ["A special, invisible shield high in the sky called the Ozone Layer", "A giant beach umbrella held up by planes", "The snow on top of the mountains"], correctAnswer: "A special, invisible shield high in the sky called the Ozone Layer", successMsg: "Yes! The Ozone Layer is Earth's high-sky sun shield." },
+                    { conceptNum: 53, title: "Light Pollution", instruction: "Why do we turn off big, bright city lights at night?", visualHTML: `<div class="text-7xl">🌃</div>`, options: ["So the sky stays nice and dark for the nocturnal birds to fly safely", "Because the moon is afraid of lightbulbs", "So people trip over their shoes in the dark"], correctAnswer: "So the sky stays nice and dark for the nocturnal birds to fly safely", successMsg: "Awesome! Dark night skies help nocturnal birds like the Ruru and Kiwi." },
+                    { conceptNum: 54, title: "Dark Sky Reserves", instruction: "What is a Dark Sky Reserve?", visualHTML: `<div class="text-7xl">🔭</div>`, options: ["A special, protected place in New Zealand where the sky is so dark, you can see millions of stars!", "A cave with the door locked forever", "A room painted black with no windows"], correctAnswer: "A special, protected place in New Zealand where the sky is so dark, you can see millions of stars!", successMsg: "Great! Aotearoa's Dark Sky Reserves let us see millions of twinkling stars." },
+                    { conceptNum: 55, title: "Matariki (The Star Cluster)", instruction: "Why do we want to see the stars?", visualHTML: `<div class="text-7xl">✨</div>`, options: ["So we can look up in winter and see Matariki, the beautiful stars that tell us it is the Māori New Year", "To count how many aeroplanes live on Mars", "Because stars drop lollies when you wave at them"], correctAnswer: "So we can look up in winter and see Matariki, the beautiful stars that tell us it is the Māori New Year", successMsg: "Tino pai! Matariki shines in winter to welcome the Māori New Year." }
+                ]
+            },
+            {
+                id: 12, inCore50: false, title: "Freshwater: Sparkling Wai 1", icon: "💧", subject: "Rivers, Lakes & Wetlands (56–60)", characterId: "svg-whio",
+                questions: [
+                    { conceptNum: 56, title: "The Awa (River)", instruction: "What is a river?", visualHTML: `<div class="text-7xl">🏞️</div>`, options: ["A flowing ribbon of fresh water skipping down from the tall mountains all the way to the sea", "A long grey road made of hot tar", "A salty puddle that never moves"], correctAnswer: "A flowing ribbon of fresh water skipping down from the tall mountains all the way to the sea", successMsg: "Ka pai! The Awa flows from the mountains all the way to the sea." },
+                    { conceptNum: 57, title: "The Roto (Lake)", instruction: "What is a lake?", visualHTML: `<div class="text-7xl">🪞</div>`, options: ["A giant, quiet puddle of fresh water where the mountains love to look at their reflection", "A noisy waterfall jumping off a cliff", "A swimming pool filled with fizzy lemonade"], correctAnswer: "A giant, quiet puddle of fresh water where the mountains love to look at their reflection", successMsg: "Yes! The Roto is a calm lake that reflects the mountains." },
+                    { conceptNum: 58, title: "The Wai (Water)", instruction: "Why is fresh water so precious?", visualHTML: `<div class="text-7xl">💧</div>`, options: ["Because every tree, bird, bug, and person needs it to drink and grow strong", "Because we only use it to wash dirty car tyres", "Because rocks need water to learn how to sing"], correctAnswer: "Because every tree, bird, bug, and person needs it to drink and grow strong", successMsg: "Awesome! Wai is precious life-giving water for every living thing." },
+                    { conceptNum: 59, title: "The Wetlands (Nature's Sponge)", instruction: "What is a swamp or wetland?", visualHTML: `<div class="text-7xl">🧽</div>`, options: ["A giant, squishy sponge that cleans the water and gives baby fish a super-safe place to hide", "A dry sandy desert with no plants", "A messy rubbish dump behind a factory"], correctAnswer: "A giant, squishy sponge that cleans the water and gives baby fish a super-safe place to hide", successMsg: "Great! Wetlands act like nature's sponge to clean water and shelter fish." },
+                    { conceptNum: 60, title: "Riparian Planting (The Green Scarf)", instruction: "How do we keep the rivers clean?", visualHTML: `<div class="text-7xl">🧣</div>`, options: ["We plant a thick green scarf of trees along the edge to catch the dirt before it falls in!", "We pour bottles of dish soap into the stream", "We vacuum the river with a household vacuum cleaner"], correctAnswer: "We plant a thick green scarf of trees along the edge to catch the dirt before it falls in!", successMsg: "Perfect! Planting trees along riverbanks filters out dirt and keeps rivers clean." }
+                ]
+            },
+            {
+                id: 13, inCore50: false, title: "Freshwater: Sparkling Wai 2", icon: "🚰", subject: "Te Mana o te Wai (61–65)", characterId: "svg-tui",
+                questions: [
+                    { conceptNum: 61, title: "Runoff (The Muddy Puddles)", instruction: "What happens if we don't have the green scarf of trees?", visualHTML: `<div class="text-7xl">🌧️</div>`, options: ["Muddy dirt and bad chemicals slide into the river and make the fish cough", "The river water turns into sparkling apple juice", "The fish grow wings and fly into the clouds"], correctAnswer: "Muddy dirt and bad chemicals slide into the river and make the fish cough", successMsg: "Ka pai! Without riverbank plants, muddy runoff makes it hard for fish." },
+                    { conceptNum: 62, title: "The Storm Drain", instruction: "Where does the water in the street grate go?", visualHTML: `<div class="text-7xl">🕳️</div>`, options: ["Straight into the ocean or river, so we never, ever drop rubbish down it!", "Into a magic furnace that burns rubbish into gold", "Up into the clouds to make rainbows"], correctAnswer: "Straight into the ocean or river, so we never, ever drop rubbish down it!", successMsg: "Yes! Storm drains lead straight to streams and the sea—keep them rubbish-free." },
+                    { conceptNum: 63, title: "Saving Water", instruction: "Why do we turn off the tap when brushing our teeth?", visualHTML: `<div class="text-7xl">🪥</div>`, options: ["To leave more clean water in the rivers for our swimming friends", "Because toothpaste is afraid of running water", "So the bathroom sink doesn't get cold"], correctAnswer: "To leave more clean water in the rivers for our swimming friends", successMsg: "Awesome! Turning off the tap saves precious water for our rivers." },
+                    { conceptNum: 64, title: "The Algae Bloom (The Green Slime)", instruction: "What happens if a river gets too warm and dirty?", visualHTML: `<div class="text-7xl">🦠</div>`, options: ["It grows a thick, suffocating green slime that makes it hard for the fish to breathe", "It grows delicious green broccoli for the ducks", "It turns into a giant bouncy trampoline"], correctAnswer: "It grows a thick, suffocating green slime that makes it hard for the fish to breathe", successMsg: "Spot on! Keep rivers cool and clean so algae slime doesn't harm the fish." },
+                    { conceptNum: 65, title: "Te Mana o te Wai", instruction: "What is the magic rule of the water?", visualHTML: `<div class="text-7xl">👑</div>`, options: ["The health and happiness of the water always comes first, before we even take a sip!", "People can waste as much water as they want", "Only big boats are allowed to use the river"], correctAnswer: "The health and happiness of the water always comes first, before we even take a sip!", successMsg: "Tino pai! Te Mana o te Wai puts the health of the water first." }
+                ]
+            },
+            {
+                id: 14, inCore50: false, title: "Freshwater Life: Stream Friends 1", icon: "🐟", subject: "Tuna, Whio & Kōura (66–70)", characterId: "svg-whio",
+                questions: [
+                    { conceptNum: 66, title: "Tuna (The Longfin Eel)", instruction: "Who is the giant, slippery grandpa of the river?", visualHTML: `<div class="text-7xl">🐍</div>`, options: ["The Longfin Eel! A gentle, wise fish that lives for a very, very long time", "A grumpy crocodile snapping its teeth", "A rubber garden hose lying on the grass"], correctAnswer: "The Longfin Eel! A gentle, wise fish that lives for a very, very long time", successMsg: "Ka pai! Tuna, the Longfin Eel, is a wise guardian of our rivers." },
+                    { conceptNum: 67, title: "The Eel's Journey", instruction: "Where does the eel go when it is ready to have babies?", visualHTML: `<div class="text-7xl">🌊</div>`, options: ["It swims all the way out of the river and across the giant ocean to a secret warm spot!", "It climbs up to the top of a snowy mountain", "It takes a bus into the middle of town"], correctAnswer: "It swims all the way out of the river and across the giant ocean to a secret warm spot!", successMsg: "Yes! Tuna swim thousands of kilometres across the Pacific Ocean." },
+                    { conceptNum: 68, title: "Whio (The Blue Duck)", instruction: "Who is the bravest duck in the rushing rapids?", visualHTML: `<div class="text-7xl">🦆</div>`, options: ["The Whio! A cool blue duck that loves to surf on the bouncy, bubbly white water", "A yellow plastic bath duck that sits on a shelf", "A sleepy chicken who hates getting its feet wet"], correctAnswer: "The Whio! A cool blue duck that loves to surf on the bouncy, bubbly white water", successMsg: "Awesome! The Whio loves surfing clean, rushing mountain rapids." },
+                    { conceptNum: 69, title: "Kōura (The River Crayfish)", instruction: "Who is the tiny, snippy cleaner of the stream?", visualHTML: `<div class="text-7xl">🦞</div>`, options: ["The Kōura! A little freshwater lobster who loves to hide under rocks", "A giant furry spider wearing gumboots", "A prickly hedgehog rolling in the mud"], correctAnswer: "The Kōura! A little freshwater lobster who loves to hide under rocks", successMsg: "Great! Kōura keep streams clean and hide under stones." },
+                    { conceptNum: 70, title: "Galaxiids (Whitebait)", instruction: "What are the tiny, zooming silver flashes in the water?", visualHTML: `<div class="text-7xl">🐟</div>`, options: ["Brave baby fish that swim all the way up the river to find a safe home", "Silver coins that someone dropped from a bridge", "Tiny silver submarines controlled by frogs"], correctAnswer: "Brave baby fish that swim all the way up the river to find a safe home", successMsg: "Perfect! Baby Galaxiids swim upstream to find a safe forest home." }
+                ]
+            },
+            {
+                id: 15, inCore50: false, title: "Freshwater Life: Stream Friends 2", icon: "🐸", subject: "Kōkopu, Frogs & Bugs (71–75)", characterId: "svg-takahe",
+                questions: [
+                    { conceptNum: 71, title: "The Giant Kōkopu", instruction: "Do those tiny silver fish grow big?", visualHTML: `<div class="text-7xl">🌌</div>`, options: ["Yes! They turn into beautiful, spotty fish that look exactly like a starry night sky", "No, they shrink until they become invisible", "They turn into furry brown squirrels"], correctAnswer: "Yes! They turn into beautiful, spotty fish that look exactly like a starry night sky", successMsg: "Ka pai! Giant Kōkopu have golden spots like a starry night sky (Galaxiids!)." },
+                    { conceptNum: 72, title: "Hochstetter's Frog", instruction: "Who is the tiniest, quietest jumper by the creek?", visualHTML: `<div class="text-7xl">🐸</div>`, options: ["Our special native frog, who doesn't even croak, but just peeps softly!", "A giant bullfrog that sings opera all night", "A kangaroo bouncing over the trees"], correctAnswer: "Our special native frog, who doesn't even croak, but just peeps softly!", successMsg: "Yes! Hochstetter's frog is an ancient native treasure that peeps softly." },
+                    { conceptNum: 73, title: "The Water Boatman", instruction: "Who rows a tiny boat on top of the pond?", visualHTML: `<div class="text-7xl">🚣</div>`, options: ["A funny little bug with long legs that act like perfect wooden oars", "A mouse sailing inside a teacup", "A goldfish wearing a captain's hat"], correctAnswer: "A funny little bug with long legs that act like perfect wooden oars", successMsg: "Awesome! Water boatmen use their oar-like legs to row across ponds." },
+                    { conceptNum: 74, title: "The Shag (Kawau)", instruction: "Who dives from the sky straight into the lake for dinner?", visualHTML: `<div class="text-7xl">🦅</div>`, options: ["The Shag! A bird who dries its wings in the sun like a superhero cape", "A heavy bowling ball dropped from a cloud", "A furry wombat wearing goggles"], correctAnswer: "The Shag! A bird who dries its wings in the sun like a superhero cape", successMsg: "Great! Kawau dives for fish and spreads its wings like a superhero cape." },
+                    { conceptNum: 75, title: "Indicator Bugs (The Clean Testers)", instruction: "How do we know if a river is perfectly clean?", visualHTML: `<div class="text-7xl">🔍</div>`, options: ["We look for special, fussy little bugs who only live in the clearest, happiest water", "We ask a passing car if the water tastes nice", "We check if the water is painted bright blue"], correctAnswer: "We look for special, fussy little bugs who only live in the clearest, happiest water", successMsg: "Perfect! Indicator bugs tell scientists that a stream is clean and healthy." }
+                ]
+            },
+            {
+                id: 16, inCore50: false, title: "Ocean Protection: Moana 1", icon: "🌊", subject: "Marine Reserves & Plastic (76–80)", characterId: "svg-kekeno",
+                questions: [
+                    { conceptNum: 76, title: "The Moana (The Giant Blue Hug)", instruction: "What is the ocean?", visualHTML: `<div class="text-7xl">🌊</div>`, options: ["The giant blue hug of salty water that surrounds our whole country", "A tiny puddle of rain on the footpath", "A big bowl of warm chicken soup"], correctAnswer: "The giant blue hug of salty water that surrounds our whole country", successMsg: "Ka pai! Te Moana surrounds Aotearoa in a giant blue hug." },
+                    { conceptNum: 77, title: "Marine Reserves (The Safe Pool)", instruction: "What is a Marine Reserve?", visualHTML: `<div class="text-7xl">🏊</div>`, options: ["A magical, safe swimming pool in the ocean where absolutely no one is allowed to go fishing", "A place where boats dump old tyres", "A noisy waterpark with plastic slides"], correctAnswer: "A magical, safe swimming pool in the ocean where absolutely no one is allowed to go fishing", successMsg: "Yes! Marine Reserves are safe sanctuaries where sea life is never fished." },
+                    { conceptNum: 78, title: "The Big Bounce Back", instruction: "What happens when we make a safe Marine Reserve?", visualHTML: `<div class="text-7xl">🐠</div>`, options: ["The fish grow giant, have millions of babies, and happily spill out into the rest of the ocean!", "All the fish pack their bags and move to the desert", "The water dries up and turns into sand"], correctAnswer: "The fish grow giant, have millions of babies, and happily spill out into the rest of the ocean!", successMsg: "Awesome! Marine Reserves help fish populations bounce back." },
+                    { conceptNum: 79, title: "Plastic Pollution (The Tummy Ache)", instruction: "Why is a plastic bag dangerous in the sea?", visualHTML: `<div class="text-7xl">🐢</div>`, options: ["Because a hungry turtle might think it is a yummy jellyfish and get a terrible tummy ache", "Because fish use plastic bags to play loud drums", "Because it makes the ocean water too salty"], correctAnswer: "Because a hungry turtle might think it is a yummy jellyfish and get a terrible tummy ache", successMsg: "Spot on! Keeping plastic out of the sea saves turtles and sea birds." },
+                    { conceptNum: 80, title: "Microplastics (The Invisible Rubbish)", instruction: "What happens when plastic breaks into tiny pieces?", visualHTML: `<div class="text-7xl">🔬</div>`, options: ["It becomes invisible rubbish that the tiny fish accidentally eat", "It magically turns into healthy fish food", "It floats up into space and disappears"], correctAnswer: "It becomes invisible rubbish that the tiny fish accidentally eat", successMsg: "Great! Picking up plastic early stops it breaking into microplastics." }
+                ]
+            },
+            {
+                id: 17, inCore50: false, title: "Ocean Protection: Moana 2", icon: "🪣", subject: "Clean Beaches & Kelp (81–85)", characterId: "svg-kekeno",
+                questions: [
+                    { conceptNum: 81, title: "Beach Clean-Ups (The Sand Sweep)", instruction: "How can you be an ocean hero?", visualHTML: `<div class="text-7xl">🪣</div>`, options: ["By taking a bucket to the beach and picking up every single piece of plastic you see", "By burying sweet wrappers deep in the sandcastles", "By throwing plastic bottles into the waves"], correctAnswer: "By taking a bucket to the beach and picking up every single piece of plastic you see", successMsg: "Ka pai! Every beach clean-up saves ocean creatures." },
+                    { conceptNum: 82, title: "Ghost Nets (The Sneaky Traps)", instruction: "What are ghost nets?", visualHTML: `<div class="text-7xl">🕸️</div>`, options: ["Old, lost fishing nets that float around making sneaky, dangerous traps for the dolphins", "Spooky Halloween costumes worn by crabs", "Volleyball nets set up on the grass"], correctAnswer: "Old, lost fishing nets that float around making sneaky, dangerous traps for the dolphins", successMsg: "Yes! Removing lost ghost nets keeps dolphins and seals safe." },
+                    { conceptNum: 83, title: "Sustainable Fishing", instruction: "What is the rule if you catch a baby fish on your hook?", visualHTML: `<div class="text-7xl">🎣</div>`, options: ["You give it a gentle kiss and throw it straight back so it can grow up!", "You keep every tiny baby fish in a dry bucket", "You feed it to a passing bicycle"], correctAnswer: "You give it a gentle kiss and throw it straight back so it can grow up!", successMsg: "Awesome! Putting small fish gently back lets them grow up." },
+                    { conceptNum: 84, title: "Kelp Forests (The Golden Trees)", instruction: "Are there trees underwater?", visualHTML: `<div class="text-7xl">🌿</div>`, options: ["Yes! Giant, golden kelp forests that sway in the waves like beautiful dancers", "No, the bottom of the sea is only bare concrete", "Yes, apple trees grow apples under the waves"], correctAnswer: "Yes! Giant, golden kelp forests that sway in the waves like beautiful dancers", successMsg: "Great! Underwater kelp forests shelter thousands of sea creatures." },
+                    { conceptNum: 85, title: "The Ocean Thermometer", instruction: "Is the ocean getting too warm?", visualHTML: `<div class="text-7xl">🌡️</div>`, options: ["Yes, so we must be green guardians to keep the Earth cool and our sea friends happy", "No, the ocean is turning into solid ice cubes everywhere", "Yes, because whales are using underwater heaters"], correctAnswer: "Yes, so we must be green guardians to keep the Earth cool and our sea friends happy", successMsg: "Perfect! Caring for the climate keeps our oceans cool and healthy." }
+                ]
+            },
+            {
+                id: 18, inCore50: false, title: "Ocean Life: Sea Friends 1", icon: "🐬", subject: "Dolphins, Whales & Seals (86–90)", characterId: "svg-kekeno",
+                questions: [
+                    { conceptNum: 86, title: "Māui Dolphin", instruction: "Who is the rarest, tiniest dolphin in the whole world?", visualHTML: `<div class="text-7xl">🐬</div>`, options: ["The Māui dolphin! They are our special friends who have round fins like Mickey Mouse ears", "A giant great white shark with pointy teeth", "A freshwater goldfish living in a bowl"], correctAnswer: "The Māui dolphin! They are our special friends who have round fins like Mickey Mouse ears", successMsg: "Ka pai! The rare Māui dolphin has rounded dorsal fins." },
+                    { conceptNum: 87, title: "Tohora (The Whale)", instruction: "Who is the giant singer of the deep blue sea?", visualHTML: `<div class="text-7xl">🐋</div>`, options: ["The Whale! A gentle giant who sings beautiful songs that travel for miles underwater", "A tiny shrimp playing a violin", "A noisy motorboat honking its horn"], correctAnswer: "The Whale! A gentle giant who sings beautiful songs that travel for miles underwater", successMsg: "Yes! Tohora sings deep, beautiful songs across the ocean." },
+                    { conceptNum: 88, title: "The Humpback's Jump (Breaching)", instruction: "Why do whales jump high out of the water?", visualHTML: `<div class="text-7xl">💦</div>`, options: ["To splash, play, and say a giant 'Hello!' to the world", "Because they are trying to catch aeroplanes", "Because the water is tickling their toes"], correctAnswer: "To splash, play, and say a giant 'Hello!' to the world", successMsg: "Awesome! Breaching whales make a giant splash to communicate and play." },
+                    { conceptNum: 89, title: "Kekeno (The Fur Seal)", instruction: "Who is the bouncy sea puppy resting on the rocks?", visualHTML: `<div class="text-7xl">🦭</div>`, options: ["The Kekeno! A furry seal who loves to swim fast and take long, sunny naps", "A polar bear eating an ice block", "A sleepy cat on a living room sofa"], correctAnswer: "The Kekeno! A furry seal who loves to swim fast and take long, sunny naps", successMsg: "Great! Kekeno love swimming fast and sunbathing on coastal rocks." },
+                    { conceptNum: 90, title: "Kororā (Little Blue Penguin)", instruction: "Who is the smallest penguin on Earth?", visualHTML: `<div class="text-7xl">🐧</div>`, options: ["The Kororā! A tiny blue bird who waddles up the beach at night to sleep in a cozy burrow", "A giant Emperor penguin taller than a door", "A seagull wearing a blue raincoat"], correctAnswer: "The Kororā! A tiny blue bird who waddles up the beach at night to sleep in a cozy burrow", successMsg: "Tino pai! Kororā is the world's smallest penguin, right here in Aotearoa." }
+                ]
+            },
+            {
+                id: 19, inCore50: false, title: "Ocean Life: Sea Friends 2", icon: "🐙", subject: "Rays, Sharks & Albatross (91–95)", characterId: "svg-piwakawaka",
+                questions: [
+                    { conceptNum: 91, title: "Whai (The Stingray)", instruction: "Who flies underwater like a beautiful kite?", visualHTML: `<div class="text-7xl">🪁</div>`, options: ["The Stingray! It gently flaps its giant wings to glide over the soft sand", "A heavy anchor dropped from a ship", "A spiky sea urchin sitting on a rock"], correctAnswer: "The Stingray! It gently flaps its giant wings to glide over the soft sand", successMsg: "Ka pai! Whai glides gracefully over the sandy seafloor like a kite." },
+                    { conceptNum: 92, title: "Mango (The Shark)", instruction: "Are sharks scary monsters?", visualHTML: `<div class="text-7xl">🦈</div>`, options: ["No! They are the very important police officers of the ocean who keep the fish populations healthy", "Yes, they climb onto land to chase bicycles", "No, they only eat chocolate birthday cake"], correctAnswer: "No! They are the very important police officers of the ocean who keep the fish populations healthy", successMsg: "Yes! Mango keep the ocean ecosystem balanced and healthy." },
+                    { conceptNum: 93, title: "The Octopus (The Smart Squish)", instruction: "Who has eight arms and a super-smart brain?", visualHTML: `<div class="text-7xl">🐙</div>`, options: ["The Octopus! It can even change color to play hide-and-seek in the rocks", "A jellyfish with no brain at all", "A clam inside a closed shell"], correctAnswer: "The Octopus! It can even change color to play hide-and-seek in the rocks", successMsg: "Awesome! The clever octopus has eight arms and camouflages on rocks." },
+                    { conceptNum: 94, title: "The Starfish (The Slow Crawler)", instruction: "Who holds onto the rock with hundreds of tiny tube feet?", visualHTML: `<div class="text-7xl">⭐</div>`, options: ["The colorful Starfish, taking the slowest, most careful walk in the sea", "A zooming speedboat racing across the bay", "A flying fish leaping over the waves"], correctAnswer: "The colorful Starfish, taking the slowest, most careful walk in the sea", successMsg: "Great! Starfish hold tight to rocks with hundreds of tiny tube feet." },
+                    { conceptNum: 95, title: "The Albatross (The Giant Glider)", instruction: "Who has the longest wings and can sleep while flying over the ocean?", visualHTML: `<div class="text-7xl">🕊️</div>`, options: ["The majestic Albatross, soaring on the wind like a superhero!", "A tiny bumblebee buzzing around a daisy", "A flightless Kiwi bird in the bush"], correctAnswer: "The majestic Albatross, soaring on the wind like a superhero!", successMsg: "Perfect! The royal Albatross glides across the ocean on giant wings." }
+                ]
+            },
+            {
+                id: 20, inCore50: false, title: "Earth & Soil: Living Dirt 1", icon: "🪱", subject: "Papatūānuku & Worms (96–100)", characterId: "svg-kiwi",
+                questions: [
+                    { conceptNum: 96, title: "Papatūānuku (The Earth Mother)", instruction: "Who is the ground we walk on?", visualHTML: `<div class="text-7xl">🌏</div>`, options: ["In Māori stories, the Earth is our beautiful mother, Papatūānuku, who gives us life", "Just a cold lump of useless grey rock", "A giant metal floor built by machines"], correctAnswer: "In Māori stories, the Earth is our beautiful mother, Papatūānuku, who gives us life", successMsg: "Ka pai! Papatūānuku is our Earth Mother who nurtures all life." },
+                    { conceptNum: 97, title: "The Magic Dirt (Healthy Soil)", instruction: "Is dirt just messy brown stuff?", visualHTML: `<div class="text-7xl">🌱</div>`, options: ["No! It is a magical, living kitchen that cooks up the food for all the plants", "Yes, it has nothing living inside it at all", "It is only chocolate powder spilled on the ground"], correctAnswer: "No! It is a magical, living kitchen that cooks up the food for all the plants", successMsg: "Yes! Healthy soil is a living kitchen feeding all our plants and trees." },
+                    { conceptNum: 98, title: "The Worm Workers (Earthworms)", instruction: "Who are the tiny farmers under the grass?", visualHTML: `<div class="text-7xl">🪱</div>`, options: ["Worms! They wiggle through the dirt to make it soft and full of healthy vitamins", "Tiny moles driving miniature tractors", "Plastic toy soldiers buried in the sandpit"], correctAnswer: "Worms! They wiggle through the dirt to make it soft and full of healthy vitamins", successMsg: "Awesome! Earthworms aerate and enrich the soil under the grass." },
+                    { conceptNum: 99, title: "Compost (Nature's Recycling)", instruction: "How do we feed the dirt?", visualHTML: `<div class="text-7xl">🍎</div>`, options: ["We make compost! We give the old apple cores and leaves back to the earth so it can make fresh soil", "We feed the dirt plastic forks and tin cans", "We pour fizzy drink on the garden path"], correctAnswer: "We make compost! We give the old apple cores and leaves back to the earth so it can make fresh soil", successMsg: "Great! Compost recycles fruit scraps and leaves into rich new soil." },
+                    { conceptNum: 100, title: "Erosion (The Slipping Dirt)", instruction: "What happens if there are no trees on a hill?", visualHTML: `<div class="text-7xl">⛰️</div>`, options: ["When it rains, the dirt gets slippery and slides right away into the river", "The hill grows taller and turns into a volcano", "The grass turns into a hard diamond"], correctAnswer: "When it rains, the dirt gets slippery and slides right away into the river", successMsg: "Spot on! Without trees, rain washes soil away in slips and erosion." }
+                ]
+            },
+            {
+                id: 21, inCore50: false, title: "Earth & Soil: Living Dirt 2", icon: "🍄", subject: "Roots, Fungi & Care (101–105)", characterId: "svg-kakapo",
+                questions: [
+                    { conceptNum: 101, title: "Tree Roots (The Dirt Huggers)", instruction: "How do trees stop the dirt from slipping?", visualHTML: `<div class="text-7xl">🌳</div>`, options: ["Their giant roots reach down like long arms and give the dirt a giant, holding hug!", "They glue the dirt down with sticky tape", "They put a giant tarpaulin over the hill"], correctAnswer: "Their giant roots reach down like long arms and give the dirt a giant, holding hug!", successMsg: "Ka pai! Tree roots hug the soil tight so hills don't slip away." },
+                    { conceptNum: 102, title: "Plastic in the Dirt", instruction: "Does plastic melt away like an apple core?", visualHTML: `<div class="text-7xl">🚯</div>`, options: ["No, plastic stays stuck in the dirt forever and gives the Earth a tummy ache", "Yes, plastic turns into flowers overnight", "Yes, worms love eating plastic wrappers for breakfast"], correctAnswer: "No, plastic stays stuck in the dirt forever and gives the Earth a tummy ache", successMsg: "Yes! Plastic never rots like an apple core, so we keep it out of the soil." },
+                    { conceptNum: 103, title: "Pesticides (The Bad Bug-Spray)", instruction: "Should we spray poison in the garden?", visualHTML: `<div class="text-7xl">🐝</div>`, options: ["No! It hurts the friendly worms and bees. We use natural tricks to protect our plants", "Yes, spray poison on every flower every day", "Yes, because bees love breathing chemical spray"], correctAnswer: "No! It hurts the friendly worms and bees. We use natural tricks to protect our plants", successMsg: "Awesome! Natural garden care protects our friendly bees and worms." },
+                    { conceptNum: 104, title: "Fungi (The Secret Network)", instruction: "What are mushrooms?", visualHTML: `<div class="text-7xl">🍄</div>`, options: ["They are the little hats of a giant, invisible spiderweb in the dirt that helps trees talk to each other!", "Tiny umbrellas left behind by leprechauns", "Rocks that grew soft in the rain"], correctAnswer: "They are the little hats of a giant, invisible spiderweb in the dirt that helps trees talk to each other!", successMsg: "Great! Underground fungi networks help forest trees share nutrients." },
+                    { conceptNum: 105, title: "Leaving No Trace", instruction: "What is the rule when you go camping?", visualHTML: `<div class="text-7xl">⛺</div>`, options: ["Leave the grass exactly as you found it, so the Earth Mother can rest peacefully", "Dig big holes and leave tent pegs everywhere", "Leave a pile of burnt cans on the grass"], correctAnswer: "Leave the grass exactly as you found it, so the Earth Mother can rest peacefully", successMsg: "Perfect! Leaving no trace lets Papatūānuku rest peacefully." }
+                ]
+            },
+            {
+                id: 22, inCore50: true, title: "Bloom: Master Kaitiaki", icon: "👑", subject: "The Grand Finale (106–110)", characterId: "svg-kakapo",
+                questions: [
+                    { conceptNum: 106, title: "Your Tour", instruction: "If a friend visited from far away, where is the very first place you would take them?", visualHTML: `<div class="text-7xl">🏖️</div>`, options: ["To my favorite beach to show them the zooming seagulls!", "Into a dark closet with the door shut", "To look at a muddy rubbish bin behind a shed"], correctAnswer: "To my favorite beach to show them the zooming seagulls!", successMsg: "Ka pai! Sharing your favorite beach makes you a wonderful host." },
+                    { conceptNum: 107, title: "Planting the Seed", instruction: "If you wanted to help the forest today, what could you do?", visualHTML: `<div class="text-7xl">🌼</div>`, options: ["I could plant a bright yellow Kōwhai tree to feed the Tūī birds and hold the soil tight!", "I could pull up all the baby ferns on the path", "I could throw stones at the tree branches"], correctAnswer: "I could plant a bright yellow Kōwhai tree to feed the Tūī birds and hold the soil tight!", successMsg: "Yes! Planting a golden Kōwhai feeds the Tūī and hugs the soil." },
+                    { conceptNum: 108, title: "Being Brave", instruction: "Is it scary to tell someone to pick up their rubbish?", visualHTML: `<div class="text-7xl">🗣️</div>`, options: ["No, you just use your kind, brave voice and say, 'Let's keep the kiwi bird's home clean!'", "Yes, so we should help them throw more rubbish", "We should yell angrily and stomp our feet"], correctAnswer: "No, you just use your kind, brave voice and say, 'Let's keep the kiwi bird's home clean!'", successMsg: "Awesome! A kind, brave Kaitiaki voice inspires everyone to care." },
+                    { conceptNum: 109, title: "The Golden Rule", instruction: "What is the most important rule of exploring Aotearoa?", visualHTML: `<div class="text-7xl">🌟</div>`, options: ["Leave the land, the rivers, the sky, and the oceans even more beautiful than you found them", "Take as many rocks and branches home as you can carry", "Make lots of noise so the forest knows you are there"], correctAnswer: "Leave the land, the rivers, the sky, and the oceans even more beautiful than you found them", successMsg: "Tino pai! Leaving every place even more beautiful is the Golden Rule." },
+                    { conceptNum: 110, title: "The Master Kaitiaki", instruction: "Who is the proudest guardian and the best tour guide in all of New Zealand?", visualHTML: `<div class="text-7xl">👑</div>`, options: ["I am! Because I love my home, and I am the brave protector of the Earth!", "Nobody, because nature doesn't need friends", "A sleeping cat who never goes outside"], correctAnswer: "I am! Because I love my home, and I am the brave protector of the Earth!", successMsg: "Mīharo! You are the proudest Master Kaitiaki of Aotearoa!" }
+                ]
+            }
+        ];
+
+        function getActiveLevels() {
+            const filtered = GameState.journeyMode === 'core50'
+                ? allLevelsData.filter(l => l.inCore50)
+                : allLevelsData;
+            return filtered.map((lvl, idx) => ({
+                ...lvl,
+                displayNumber: idx + 1
+            }));
+        }
+
+        function sanitizeForSpeech(text) {
+            if (!text) return "";
+            let safeText = text;
+            
+            // Gold Master Te Reo Māori Lexicon & Phonetic Map:
+            // Sorted longest-key-first at runtime so multi-word phrases ("Tino Pai Rawa Atu", "Te Mana o te Wai")
+            // are never partially overwritten by shorter prefix keys ("Tino pai", "Wai").
+            // Preserves all standard English words ("Tourism", "Conservation", "Ecosystem", "Regeneration") intact.
+            const dictionary = {
+                "Tino Pai Rawa Atu": "Excellent work",
+                "Te Mana o te Wai": "Teh Mah-nah aw teh Wye",
+                "Tangata Whenua": "Tunga-tah Feh-noo-ah",
+                "Kaitiakitanga": "Kai-tee-ah-key-tunga",
+                "Manaakitanga": "Mah-nah-key-tunga",
+                "Papatūānuku": "Pah-pah-too-ah-noo-koo",
+                "Pīwakawaka": "Fantail bird",
+                "Tino pai": "Very good",
+                "Aotearoa": "Ow-teh-ah-ro-ah",
+                "Kaitiaki": "Kai-tee-ah-key",
+                "Matariki": "Mah-tah-ree-key",
+                "Kia ora": "Hello",
+                "Tuatara": "Too-ah-tah-rah",
+                "Ka pai": "Good job",
+                "Mīharo": "Amazing",
+                "Kōkopu": "Kaw-kaw-poo",
+                "Kekeno": "New Zealand fur seal",
+                "Kororā": "Kaw-raw-rah",
+                "Kōwhai": "Kaw-fye",
+                "Tohora": "Taw-haw-rah",
+                "Kauri": "Coe-ree",
+                "Marae": "Mah-rye",
+                "Kōura": "Kaw-oo-rah",
+                "Kawau": "Kah-woe",
+                "Moana": "Maw-ah-nah",
+                "Wētā": "Weh-tah",
+                "Tapu": "Tah-poo",
+                "Roto": "Raw-taw",
+                "Tuna": "Too-nah",
+                "Whio": "Fee-aw",
+                "Māui": "Mah-oo-ee",
+                "Whai": "Fye",
+                "Tūī": "Too-ee",
+                "Awa": "Ah-wah",
+                "Wai": "Wye"
+            };
+            
+            // Sort keys by descending length to guarantee longest-match-first replacement
+            const sortedEntries = Object.entries(dictionary).sort((a, b) => b[0].length - a[0].length);
+
+            for (const [key, value] of sortedEntries) {
+                const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                safeText = safeText.replace(
+                    new RegExp(`(^|[^a-zA-ZāēīōūĀĒĪŌŪ])(${escapedKey})(?=[^a-zA-ZāēīōūĀĒĪŌŪ]|$)`, "gi"),
+                    `$1${value}`
+                );
+            }
+
+            // Normalize em-dashes and en-dashes to a natural comma pause
+            safeText = safeText.replace(/\s*[—–]\s*/g, ", ");
+
+            // Strip decorative single quotes wrapping words or phrases while preserving contractions (don't, it's)
+            safeText = safeText.replace(/(^|[^a-zA-Z])'([^']+)'(?=[^a-zA-Z]|$)/g, "$1$2");
+
+            return safeText.trim();
+        }
+
+        let activeUtterance = null;
+        let speechTimeout = null;
+        let speechFallbackTimer = null;
+        let currentSpeechSession = 0;
+
+        function clearTtsHighlights() {
+            document.querySelectorAll('.tts-active').forEach(el => el.classList.remove('tts-active'));
+        }
+
+        function stopSpeech() {
+            currentSpeechSession++;
+            if (speechTimeout) {
+                clearTimeout(speechTimeout);
+                speechTimeout = null;
+            }
+            if (speechFallbackTimer) {
+                clearTimeout(speechFallbackTimer);
+                speechFallbackTimer = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            clearTtsHighlights();
+            activeUtterance = null;
+        }
+
+        function speak(text, onEndCallback = null, highlightEl = null) {
+            if (!('speechSynthesis' in window)) {
+                if (typeof onEndCallback === 'function') setTimeout(onEndCallback, 1200);
+                return;
+            }
+
+            stopSpeech();
+            const sessionId = currentSpeechSession;
+
+            speechTimeout = setTimeout(() => {
+                if (sessionId !== currentSpeechSession) return;
+                if (!currentVoice) loadVoices();
+
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                }
+
+                const cleanText = sanitizeForSpeech(text);
+                const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+
+                const pacing = SpeechPacing.current;
+                let callbackFired = false;
+                const targetBox = highlightEl || (GameState.currentScreen === 'level' ? document.getElementById('instruction-box') : null);
+
+                const finishAll = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (speechFallbackTimer) {
+                        clearTimeout(speechFallbackTimer);
+                        speechFallbackTimer = null;
+                    }
+                    clearTtsHighlights();
+                    activeUtterance = null;
+                    if (!callbackFired && typeof onEndCallback === 'function') {
+                        callbackFired = true;
+                        onEndCallback();
+                    }
+                };
+
+                if (typeof onEndCallback === 'function') {
+                    const wordCount = cleanText.split(/\s+/).length;
+                    const msPerWord = Math.round(520 / pacing.rate);
+                    const totalPauseMs = Math.max(0, chunks.length - 1) * pacing.pauseMs;
+                    const estimatedDurationMs = Math.max(2600, wordCount * msPerWord + totalPauseMs + 1000);
+                    speechFallbackTimer = setTimeout(finishAll, estimatedDurationMs);
+                }
+
+                let chunkIndex = 0;
+                const speakNextChunk = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (chunkIndex >= chunks.length) {
+                        finishAll();
+                        return;
+                    }
+
+                    const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                    activeUtterance = utterance;
+                    if (currentVoice) utterance.voice = currentVoice;
+
+                    utterance.rate = pacing.rate;
+                    utterance.pitch = 1.04;
+
+                    if (targetBox && chunkIndex === 0) {
+                        utterance.onstart = () => {
+                            if (sessionId === currentSpeechSession) targetBox.classList.add('tts-active');
+                        };
+                    }
+
+                    utterance.onend = () => {
+                        if (sessionId !== currentSpeechSession) return;
+                        chunkIndex++;
+                        if (chunkIndex < chunks.length) {
+                            speechTimeout = setTimeout(speakNextChunk, pacing.pauseMs);
+                        } else {
+                            finishAll();
+                        }
+                    };
+
+                    utterance.onerror = () => {
+                        if (sessionId !== currentSpeechSession) return;
+                        finishAll();
+                    };
+
+                    window.speechSynthesis.speak(utterance);
+                };
+
+                speakNextChunk();
+            }, 45);
+        }
+
+        function burstEcoConfetti(x, y) {
+            const symbols = ['🌿', '🥝', '🏔️', '🌊', '🌼', '✨', '🦜'];
+            for (let i = 0; i < 24; i++) {
+                let particle = document.createElement('div');
+                particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle text-4xl drop-shadow-md';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 80 + Math.random() * 160;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 900);
+            }
+        }
+
+        function updateModeButtons() {
+            const btnCore = document.getElementById('mode-core50');
+            const btnFull = document.getElementById('mode-full110');
+            if (GameState.journeyMode === 'core50') {
+                btnCore.className = "game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-emerald-600 text-white border-emerald-700";
+                btnFull.className = "game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100";
+            } else {
+                btnFull.className = "game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-emerald-600 text-white border-emerald-700";
+                btnCore.className = "game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100";
+            }
+        }
+
+        function renderHub() {
+            updateModeButtons();
+            const container = document.getElementById('map-nodes');
+            container.innerHTML = '';
+            const activeLevels = getActiveLevels();
+
+            activeLevels.forEach((level) => {
+                const isLocked = level.displayNumber > GameState.unlockedLevel;
+                const btn = document.createElement('button');
+                btn.className = `game-btn p-4 sm:p-6 rounded-3xl border-4 border-white text-left flex items-center gap-3.5 sm:gap-5 w-full ${isLocked ? 'bg-slate-200 level-locked text-slate-400' : 'bg-white hover:bg-emerald-50 shadow-lg'}`;
+                btn.innerHTML = `
+                    <div class="text-4xl sm:text-6xl drop-shadow-md shrink-0">${isLocked ? '🔒' : level.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-black text-lg sm:text-2xl text-slate-800 truncate serif-heading">${level.displayNumber}. ${level.title}</div>
+                        <div class="text-xs sm:text-base font-extrabold uppercase tracking-wider mt-0.5 ${isLocked ? 'text-slate-400' : 'text-emerald-700'}">${isLocked ? 'Locked' : level.subject}</div>
+                    </div>
+                `;
+                if (!isLocked) btn.onclick = () => loadLevel(level);
+                container.appendChild(btn);
+            });
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.isTransitioning = false;
+            
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+            
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            
+            const progressContainer = document.getElementById('level-progress');
+            progressContainer.innerHTML = '';
+            for (let i = 0; i < level.questions.length; i++) {
+                const star = document.createElement('span');
+                star.innerText = '⭐';
+                star.className = `text-base sm:text-2xl drop-shadow-sm ${i <= GameState.currentQuestionIndex ? 'star-filled text-amber-400' : 'star-empty text-slate-300'}`;
+                progressContainer.appendChild(star);
+            }
+            
+            document.getElementById('concept-badge').innerText = `Concept #${currentQ.conceptNum} • ${currentQ.title}`;
+            document.getElementById('level-instruction').innerText = currentQ.instruction;
+            document.getElementById('level-visual').innerHTML = currentQ.visualHTML;
+            document.getElementById('level-character').innerHTML = document.getElementById(level.characterId).innerHTML;
+            document.getElementById('level-character').className = 'animate-float';
+
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.innerHTML = '';
+            
+            // Shuffle options deterministically per load so the correct answer isn't always the first button
+            const shuffledOptions = [...currentQ.options].sort(() => Math.random() - 0.5);
+            
+            const colors = [
+                'bg-emerald-50 border-emerald-300 text-emerald-950', 
+                'bg-sky-50 border-sky-300 text-sky-950', 
+                'bg-amber-50 border-amber-300 text-amber-950'
+            ];
+
+            shuffledOptions.forEach((opt, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const btn = document.createElement('button');
+                btn.className = `option-answer-btn game-btn ${colors[idx % colors.length]} hover:brightness-95 font-extrabold text-lg sm:text-2xl py-4 px-4 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 h-auto min-h-[78px] sm:min-h-[90px] whitespace-normal break-words leading-snug flex items-center justify-center text-center shadow-lg relative overflow-hidden`;
+                btn.innerHTML = `<span class="relative z-10">${opt}</span>`;
+                btn.onclick = () => checkAnswer(opt, level, btn);
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-teal-100 hover:bg-teal-200 border-teal-300 text-teal-900 rounded-3xl border-4 px-3.5 sm:px-5 flex items-center justify-center text-xl sm:text-2xl shadow-lg shrink-0';
+                ttsOptionBtn.title = 'Listen to this answer';
+                ttsOptionBtn.setAttribute('aria-label', 'Listen to option: ' + opt);
+                ttsOptionBtn.innerText = '🔊';
+                ttsOptionBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    speak(opt, null, btn);
+                };
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
+            });
+            
+            document.getElementById('level-playarea').scrollTop = 0;
+            speak(currentQ.instruction, null, document.getElementById('instruction-box'));
+        }
+
+        function checkAnswer(selected, level, btnElement) {
+            if (GameState.isTransitioning) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allBtns = document.getElementById('level-options').querySelectorAll('.option-answer-btn, .option-tts-btn');
+            const activeLevels = getActiveLevels();
+            
+            if (selected === currentQ.correctAnswer) {
+                GameState.isTransitioning = true;
+                SoundManager.playSuccess();
+                allBtns.forEach(b => b.disabled = true);
+                
+                btnElement.className = "option-answer-btn game-btn bg-emerald-600 border-emerald-700 text-white font-extrabold text-lg sm:text-2xl py-4 px-4 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 scale-[1.02] h-auto min-h-[78px] sm:min-h-[90px] whitespace-normal break-words leading-snug flex items-center justify-center text-center z-10 transition-transform duration-300 shadow-2xl";
+                
+                const rect = btnElement.getBoundingClientRect();
+                burstEcoConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                
+                document.getElementById('level-character').classList.replace('animate-float', 'animate-bounce-fast');
+
+                speak(currentQ.successMsg, () => {
+                    if (GameState.currentScreen !== 'level') return;
+
+                    if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                        const loader = document.getElementById('loading-overlay');
+                        loader.classList.remove('hidden');
+                        loader.classList.add('pointer-events-auto');
+                        setTimeout(() => loader.classList.remove('opacity-0'), 10);
+                        
+                        setTimeout(() => {
+                            if (GameState.currentScreen !== 'level') return;
+                            GameState.currentQuestionIndex++; 
+                            loadLevel(level, true);
+                            loader.classList.add('opacity-0');
+                            loader.classList.remove('pointer-events-auto');
+                            setTimeout(() => loader.classList.add('hidden'), 300);
+                        }, 850); 
+                    } else {
+                        GameState.isTransitioning = false;
+                        if (level.displayNumber === activeLevels.length) { 
+                            const modal = document.getElementById('modal-finale');
+                            modal.classList.remove('hidden'); 
+                            document.getElementById('finale-box').classList.remove('scale-90');
+                            speak("Tino Pai Rawa Atu! You are a Master Kaitiaki of Aotearoa!");
+                        } else {
+                            const modal = document.getElementById('modal-success');
+                            modal.classList.remove('hidden'); 
+                            document.getElementById('success-box').classList.remove('scale-90');
+                            speak("Ka pai! Brave Kaitiaki!");
+                            if (GameState.unlockedLevel <= level.displayNumber) {
+                                GameState.unlockedLevel = level.displayNumber + 1;
+                            }
+                        }
+                    }
+                }, btnElement);
+            } else {
+                SoundManager.playError();
+                
+                const originalClass = btnElement.className;
+                btnElement.className = "option-answer-btn game-btn bg-rose-500 border-rose-600 text-white font-extrabold text-lg sm:text-2xl py-4 px-4 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 h-auto min-h-[78px] sm:min-h-[90px] whitespace-normal break-words leading-snug flex items-center justify-center text-center shadow-lg";
+                
+                setTimeout(() => btnElement.className = originalClass, 650);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth; 
+                charEl.classList.add('error-shake');
+                setTimeout(() => { charEl.classList.remove('error-shake'); charEl.classList.add('animate-float'); }, 400);
+
+                speak("Not quite! Let's look closely and try again. " + currentQ.instruction, null, document.getElementById('instruction-box'));
+            }
+        }
+
+        window.onload = () => {
+            document.getElementById('btn-back')?.addEventListener('click', () => {
+                GameState.currentScreen = 'hub';
+                GameState.isTransitioning = false;
+                document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+                document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+                stopSpeech();
+                renderHub();
+            });
+            
+            document.getElementById('btn-next')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('success-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-success').classList.add('hidden'), 200);
+                document.getElementById('btn-back').click();
+            });
+
+            document.getElementById('btn-restart')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('finale-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-finale').classList.add('hidden'), 200);
+                GameState.unlockedLevel = 1;
+                document.getElementById('btn-back').click();
+            });
+
+            document.getElementById('mode-core50')?.addEventListener('click', () => {
+                GameState.journeyMode = 'core50';
+                renderHub();
+            });
+
+            document.getElementById('mode-full110')?.addEventListener('click', () => {
+                GameState.journeyMode = 'full110';
+                renderHub();
+            });
+
+            document.getElementById('btn-unlock-all')?.addEventListener('click', () => {
+                GameState.unlockedLevel = 99;
+                renderHub();
+            });
+            
+            document.getElementById('btn-speech')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') speak(document.getElementById('hub-instruction').innerText);
+                else if (GameState.currentScreen === 'level') speak(GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction, null, document.getElementById('instruction-box'));
+            });
+
+            document.getElementById('btn-speed')?.addEventListener('click', () => {
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').innerText = mode.icon;
+                document.getElementById('speed-label').innerText = mode.label;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    speak(document.getElementById('hub-instruction').innerText);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction, null, document.getElementById('instruction-box'));
+                }
+            });
+
+            document.getElementById('instruction-box')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction, null, document.getElementById('instruction-box'));
+                }
+            });
+
+            document.getElementById('instruction-box')?.addEventListener('click', () => {
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction);
+                }
+            });
+            
+            document.getElementById('btn-educator')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                setTimeout(() => document.getElementById('educator-box').classList.remove('scale-90'), 10);
+            });
+            
+            document.getElementById('btn-close-educator')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('educator-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-educator').classList.add('hidden'), 200);
+            });
+            
+            document.getElementById('btn-music')?.addEventListener('click', () => SoundManager.toggleMusic());
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (btn && btn.id !== 'btn-music' && btn.id !== 'btn-speech' && btn.id !== 'btn-speed') {
+                    SoundManager.playClick();
+                }
+            });
+            
+            renderHub();
+        };
+    </script>
+</body>
+</html>
